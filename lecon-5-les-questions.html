@@ -24,6 +24,7 @@ section.band{padding:36px 0 8px;scroll-margin-top:64px}
 .play.playing{background:var(--sun);color:var(--ink);animation:pulse .7s ease-in-out infinite alternate}
 @keyframes pulse{to{transform:scale(1.12)}}
 .play[disabled]{background:#c9cbd3;cursor:default}
+.play.ai{background:#7b45c4}.play.ai::after{content:'AI';position:absolute;font-size:8px;font-weight:800;transform:translate(13px,-13px);background:#fff;color:#7b45c4;border-radius:4px;padding:0 2px;line-height:1.3}.play{position:relative}
 </style></head><body>
 
 <style>
@@ -44,7 +45,7 @@ nav.scroll a:hover{background:rgba(255,255,255,.14)}
  <label><input type="checkbox" id="hideZh"> 遮住中文</label>
  <label><input type="checkbox" id="hideIpa"> 遮住音标</label>
  <label><input type="checkbox" id="showTags" checked> 标出阴阳性和动词原形</label>
- <span class="legend"><span style="color:var(--m)">■ 阳性 m.</span><span style="color:var(--f)">■ 阴性 f.</span><span style="color:var(--v)">■ 动词（下标为原形）</span></span>
+ <span class="mini">▶ 青色 = 真人录音；<span style="color:#7b45c4;font-weight:700">▶ 紫色 AI</span> = 合成语音：<span id="aiVoice">你设备上的法语语音</span></span><span class="legend"><span style="color:var(--m)">■ 阳性 m.</span><span style="color:var(--f)">■ 阴性 f.</span><span style="color:var(--v)">■ 动词（下标为原形）</span></span>
 </div>
 
 <style>
@@ -370,7 +371,8 @@ dialog#wd::backdrop{background:rgba(20,25,45,.45)}
 </style>
 <footer><div class="wrap">
  <p><b>课件与原声：</b>蒙特利尔语言学校（MLI）12 月 11 日 Leçon 05 · Les questions（H5P 课件，17 页）；教材原声《Par ici》A1，CD 1 第 54、55 轨，听力原文见教材附录。课件第 14、17 页的两段视频收在本地原版 HTML 里。</p>
- <p><b>单词真人录音：</b>本页没有使用合成语音。单词录音沿用你之前各课练习页中已标明出处的真人录音，主要来自 Nicolas Vion 的 Shtooka 法语词音（CC BY 2.0 FR，<a href="https://fsi-languages.yojik.eu/audiocollections/fr/audiocollections.fr.html">audiocollections</a>）和之前课件的原声片段。点开单词可以看到每条录音的出处。少数单词暂无单词录音，词卡里会写明，并提供含该词的教材原句。</p>
+ <p><b>单词真人录音：</b>本页没有使用合成语音。单词录音沿用你之前各课练习页中已标明出处的真人录音，主要来自 Nicolas Vion 的 Shtooka 法语词音（CC BY 2.0 FR，<a href="https://fsi-languages.yojik.eu/audiocollections/fr/audiocollections.fr.html">audiocollections</a>）和之前课件的原声片段。点开单词可以看到每条录音的出处。</p>
+ <p><b>AI 合成语音：</b>找不到真人录音的单词和句子，用紫色 AI 按钮播放。声音来自你自己设备上的法语语音（浏览器 Web Speech），页面会自动挑最自然的一个（例如 macOS/iOS 的增强版 Thomas、Amélie，或 Chrome 的 Google français）。在 Mac 上可以到“系统设置 → 辅助功能 → 朗读内容 → 系统声音 → 管理声音”下载法语“高级”或“增强”声音，效果会更好。AI 语音仅供参考，以真人录音和音标为准。</p>
  <p>音标采用宽式记法；‿ 表示连诵或连读，. 表示音节分界。</p>
 </div></footer>
 
@@ -389,28 +391,37 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const norm=s=>String(s).toLowerCase().normalize('NFC').replace(/[’'`]/g,'’').replace(/[?!.…«»,:;]/g,' ').replace(/\s*-\s*/g,'-').replace(/\s+/g,' ').trim();
 // ---------- audio ----------
 const player=new Audio();let playingBtn=null;
-function play(id,btn){if(!id||!AU.aud[id])return;if(playingBtn){playingBtn.classList.remove('playing')}
+function play(id,btn){if(!id||!AU.aud[id])return;if(window.speechSynthesis)speechSynthesis.cancel();if(playingBtn){playingBtn.classList.remove('playing')}
  if(btn&&playingBtn===btn&&!player.paused){player.pause();playingBtn=null;return}
  player.src=AU.aud[id];player.playbackRate=+$('rate').value;playingBtn=btn||null;if(btn)btn.classList.add('playing');
  const p=player.play();if(p)p.catch(()=>{});return new Promise(r=>{player.onended=()=>{if(btn)btn.classList.remove('playing');playingBtn=null;r()};player.onpause=()=>{if(btn)btn.classList.remove('playing');r()}})}
-const pbtn=(id,label)=>id&&AU.aud[id]?'<button class="play" data-a="'+esc(id)+'" aria-label="'+esc(label||'播放')+'">▶</button>':'<button class="play" disabled aria-label="暂无录音">▶</button>';
+// ---------- AI voice fallback ----------
+const TTS={ok:'speechSynthesis' in window,voice:null};
+function pickVoice(){if(!TTS.ok)return;const vs=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));if(!vs.length)return;
+ const score=v=>{const n=v.name;let s=0;if(/premium|enhanced|neural|natural|online|siri/i.test(n))s+=50;if(/google/i.test(n))s+=30;if(/microsoft/i.test(n))s+=25;if(/am[ée]lie|thomas|audrey|aur[ée]lie|denise|henri|vivienne|remy|eloise|marie|daniel/i.test(n))s+=10;if(/fr-FR/i.test(v.lang))s+=8;if(/fr-CA/i.test(v.lang))s+=6;if(v.localService)s+=2;return s};
+ TTS.voice=vs.sort((a,b)=>score(b)-score(a))[0];const el=document.getElementById('aiVoice');if(el)el.textContent=TTS.voice.name+'（'+TTS.voice.lang+'）'}
+if(TTS.ok){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speak(text,btn){if(!TTS.ok)return Promise.resolve();player.pause();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.replace(/‿/g,''));u.lang=TTS.voice?TTS.voice.lang:'fr-FR';if(TTS.voice)u.voice=TTS.voice;u.rate=0.9*(+document.getElementById('rate').value);
+ if(btn)btn.classList.add('playing');return new Promise(r=>{u.onend=u.onerror=()=>{if(btn)btn.classList.remove('playing');r()};speechSynthesis.speak(u)})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tts]');if(b){e.stopPropagation();speak(b.dataset.tts,b.classList.contains('play')?b:null)}},true);
+const pbtn=(id,label,tts)=>id&&AU.aud[id]?'<button class="play" data-a="'+esc(id)+'" aria-label="'+esc(label||'播放')+'">▶</button>':(tts&&TTS.ok?'<button class="play ai" data-tts="'+esc(tts)+'" aria-label="AI 合成语音：'+esc(tts)+'" title="AI 合成语音（没有真人录音）">▶</button>':'<button class="play" disabled aria-label="暂无录音">▶</button>');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled){play(b.dataset.a,b.classList.contains('play')?b:null)}});
 // ---------- tokens ----------
 function cls(k){const x=D.lex[k];if(!x)return['',''];const i=x.info;
  if(/^n\.m\.\/n\.f\./.test(i))return['mf','m./f.'];if(/^n\.m\./.test(i))return['m','m.'];if(/^n\.f\./.test(i))return['f','f.'];
  if(/^动词 /.test(i))return['v',x.lemma];return['','']}
 function toks(t){return t.map(([w,k])=>{if(!k)return esc(w);const[c,s]=cls(k);return'<button class="tk '+c+'" data-k="'+esc(k)+'"'+(s?' data-sup="'+esc(s)+'"':'')+' lang="fr">'+esc(w)+'</button>'}).join('')}
-function sent(s,o={}){return'<div class="sent">'+(o.noPlay?'':pbtn(s.a,'播放：'+s.fr))+'<div class="body"><div class="fr">'+(o.pre||'')+toks(s.t)+'</div>'+(s.ipa?'<div class="ipa">/'+esc(s.ipa)+'/</div>':'')+(s.zh?'<div class="zh">'+esc(s.zh)+'</div>':'')+(o.post||'')+'</div></div>'}
+function sent(s,o={}){return'<div class="sent">'+(o.noPlay?'':pbtn(s.a,'播放：'+s.fr,s.fr))+'<div class="body"><div class="fr">'+(o.pre||'')+toks(s.t)+'</div>'+(s.ipa?'<div class="ipa">/'+esc(s.ipa)+'/</div>':'')+(s.zh?'<div class="zh">'+esc(s.zh)+'</div>':'')+(o.post||'')+'</div></div>'}
 // word dialog
 const wd=$('wd');
 document.addEventListener('click',e=>{const b=e.target.closest('.tk');if(!b)return;const k=b.dataset.k,x=D.lex[k];if(!x)return;
  $('wdW').textContent=b.textContent;$('wdI').textContent='/'+x.ipa+'/';$('wdZ').textContent=x.zh;
  $('wdN').innerHTML=esc(x.info)+(x.lemma?'<br>原形 / 词典形：<b lang="fr">'+esc(x.lemma)+'</b>':'');
  let h='';if(x.a)h+='<button class="play" data-a="'+esc(x.a)+'" aria-label="单词真人发音">▶</button><span class="mini">单词真人发音</span>';
- else h+='<span class="mini">暂无这个词的单独真人录音。</span>';
+ else h+=(TTS.ok?'<button class="play ai" data-tts="'+esc(b.textContent)+'" aria-label="AI 合成语音">▶</button><span class="mini">AI 合成语音（暂无真人录音）</span>':'<span class="mini">暂无这个词的单独真人录音。</span>');
  (x.ctx||[]).forEach(([fr,a])=>{h+='<button class="btn" data-a="'+esc(a)+'">听教材原句：'+esc(fr)+'</button>'});
- $('wdA').innerHTML=h;$('wdS').textContent=x.a?'录音出处：'+(AU.src[x.a]||''):'';
- wd.showModal();if(x.a)play(x.a,$('wdA').querySelector('.play'))});
+ $('wdA').innerHTML=h;$('wdS').textContent=x.a?'录音出处：'+(AU.src[x.a]||''):(TTS.ok?'AI 语音：'+(TTS.voice?TTS.voice.name:'浏览器自带法语语音')+'。仅供参考，以真人录音和音标为准。':'');
+ wd.showModal();if(x.a)play(x.a,$('wdA').querySelector('.play'));else if(TTS.ok)speak(b.textContent,$('wdA').querySelector('.play'))});
 $('wdClose').onclick=()=>wd.close();wd.addEventListener('click',e=>{if(e.target===wd)wd.close()});
 // toggles
 const body=document.body;const tg=()=>{body.classList.toggle('hideZh',$('hideZh').checked);body.classList.toggle('hideIpa',$('hideIpa').checked);body.classList.toggle('tags',$('showTags').checked)};
@@ -424,7 +435,7 @@ $('nasals').innerHTML=NA.map((n,i)=>'<div class="nasal" style="--sx:'+n.sx+';--s
 $('nasals').addEventListener('click',async e=>{const b=e.target.closest('[data-n]');if(!b)return;const card=b.closest('.nasal');const n=NA[+b.dataset.n];
  const ws=D.nasal.filter(w=>w.s===n.s&&w.a);for(const w of ws){card.classList.remove('anim');void card.offsetWidth;card.classList.add('anim');await play(w.a,null);await new Promise(r=>setTimeout(r,250))}});
 const markN=w=>{const m=w.replace(/(ain|ein|ien|in|im|on|om|an|am|en|em)(?=[^aeiouyéèêhnm]|$)/g,'<b>$1</b>');return m.replace(/(gt|ps|p|t|s)$/,'<span style="color:#aaa">$1</span>')};
-$('nasalWords').innerHTML=D.nasal.map(w=>'<div class="wcard" data-s="'+w.s+'">'+pbtn(w.a,'播放 '+w.w)+'<div><div class="w" lang="fr">'+(w.w==='train'?'tr<b>ain</b>':w.w==='combien'?'c<b>om</b>b<b>ien</b>':w.w==='rien'?'r<b>ien</b>':w.w==='important'?'<b>im</b>port<b>an</b><span style="color:#aaa">t</span>':markN(w.w))+'</div><div class="ipa">/'+esc(w.ipa)+'/ · ['+esc(w.s)+']</div><div class="zh">'+esc(w.zh)+'</div></div></div>').join('');
+$('nasalWords').innerHTML=D.nasal.map(w=>'<div class="wcard" data-s="'+w.s+'">'+pbtn(w.a,'播放 '+w.w,w.w)+'<div><div class="w" lang="fr">'+(w.w==='train'?'tr<b>ain</b>':w.w==='combien'?'c<b>om</b>b<b>ien</b>':w.w==='rien'?'r<b>ien</b>':w.w==='important'?'<b>im</b>port<b>an</b><span style="color:#aaa">t</span>':markN(w.w))+'</div><div class="ipa">/'+esc(w.ipa)+'/ · ['+esc(w.s)+']</div><div class="zh">'+esc(w.zh)+'</div></div></div>').join('');
 const PAIRS=[['bon','bɔ̃','bonne','bɔn','好的'],['américain','a.me.ʁi.kɛ̃','américaine','a.me.ʁi.kɛn','美国的'],['mécanicien','me.ka.ni.sjɛ̃','mécanicienne','me.ka.ni.sjɛn','机修工'],['important','ɛ̃.pɔʁ.tɑ̃','importante','ɛ̃.pɔʁ.tɑ̃t','重要的（此处鼻音不变）']];
 $('pairs').innerHTML=PAIRS.map((p,i)=>'<div class="pair" data-i="'+i+'"><div class="big" lang="fr">'+esc(p[0])+'</div><div class="ipa">/'+esc(p[1])+'/</div><div class="zh">'+esc(p[4])+'</div><div class="sw"><button class="btn" data-g="m">阳性</button><button class="btn" data-g="f">阴性</button></div></div>').join('');
 $('pairs').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const c=b.closest('.pair'),p=PAIRS[+c.dataset.i],f=b.dataset.g==='f';c.classList.toggle('on',f);c.querySelector('.big').textContent=f?p[2]:p[0];c.querySelector('.ipa').textContent='/'+(f?p[3]:p[1])+'/';const k=f?null:p[0];if(k&&D.lex[k]&&D.lex[k].a)play(D.lex[k].a)});
@@ -500,9 +511,9 @@ makeEx('exClosed',D.closedTr,(s,i)=>sent(s,{pre:'<b>'+String.fromCharCode(97+i)+
  svg.addEventListener('click',e=>{const n=e.target.closest('.node');if(n)show(+n.dataset.w)});svg.addEventListener('keydown',e=>{const n=e.target.closest('.node');if(n&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(+n.dataset.w)}});
  show(W.findIndex(w=>w.icon==='pin'),true);}
 // QA cards
-$('qa').innerHTML=D.qa.map((q,i)=>'<div class="qcard" data-i="'+i+'"><div class="in"><div class="face"><div class="w" lang="fr">'+esc(q.w)+' <span class="ipa">/'+esc(q.ipa)+'/</span></div><div class="zh">'+esc(q.zh)+'</div>'+sent(q.q,{noPlay:!q.q.a})+'<button class="btn flipb">看回答 ↻</button></div><div class="face back">'+sent(q.r,{noPlay:!q.r.a})+'<button class="btn flipb">回到问题 ↻</button></div></div></div>').join('');
+$('qa').innerHTML=D.qa.map((q,i)=>'<div class="qcard" data-i="'+i+'"><div class="in"><div class="face"><div class="w" lang="fr">'+esc(q.w)+' <span class="ipa">/'+esc(q.ipa)+'/</span></div><div class="zh">'+esc(q.zh)+'</div>'+sent(q.q)+'<button class="btn flipb">看回答 ↻</button></div><div class="face back">'+sent(q.r)+'<button class="btn flipb">回到问题 ↻</button></div></div></div>').join('');
 $('qa').addEventListener('click',e=>{const b=e.target.closest('.flipb');if(b)b.closest('.qcard').classList.toggle('flipped')});
-$('pat').innerHTML=D.struct.map(s=>'<div><div class="reg '+(s.reg.startsWith('formel')?'for':'inf')+'">'+esc(s.reg.split(' · ')[0])+'<br><small>'+esc(s.reg.split(' · ')[1])+'</small></div><div><div class="mini">'+esc(s.pat)+'</div>'+sent(s,{noPlay:true})+'</div></div>').join('');
+$('pat').innerHTML=D.struct.map(s=>'<div><div class="reg '+(s.reg.startsWith('formel')?'for':'inf')+'">'+esc(s.reg.split(' · ')[0])+'<br><small>'+esc(s.reg.split(' · ')[1])+'</small></div><div><div class="mini">'+esc(s.pat)+'</div>'+sent(s)+'</div></div>').join('');
 $('openMemo').innerHTML='<h3>课件 Mémo 例句</h3>'+D.openMemo.map(s=>sent(s,{pre:'<span class="pill">'+(s.reg==='formel'?'👔 正式':'👕 非正式')+'</span>'})).join('');
 // exDrag
 {const ends=shuffle(D.drag.map(d=>d.end));
@@ -518,17 +529,17 @@ makeEx('exBlank1',D.blank1,(b,i)=>{const st=b.stmt.fr.replace(b.u,'§');const pa
  (b,el)=>{const ok=inputOk(el.querySelector('input'),[b.ans]);const fb=el.querySelector('.fb');fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=(ok?'✓ ':'答案：<b lang="fr">'+esc(b.ans)+'</b> · ')+'<span lang="fr">'+esc(b.q.fr)+'</span> /'+esc(b.q.ipa)+'/ '+esc(b.q.zh);return ok},
  (b,el)=>{const inp=el.querySelector('input');inp.value=b.ans;inp.className='right'});
 // ---------- conj ----------
-$('conj').innerHTML=D.conj.map((v,vi)=>'<div class="vcard" data-v="'+vi+'"><h3>'+pbtn(v.a,'播放 '+v.inf)+'<span class="inf" lang="fr">'+esc(v.inf)+'</span><span class="ipa">/'+esc(v.ipa)+'/</span></h3><div class="zh">'+esc(v.zh)+'</div><table>'+v.rows.map(r=>{return'<tr><td class="p" lang="fr">'+esc(r.p)+'</td><td lang="fr">'+hlEnd(r.f,v.inf,r.p)+'</td><td class="ipa">/'+esc(r.ipa)+'/</td><td>'+(r.a?'<button class="play sp" data-a="'+esc(r.a)+'" aria-label="播放 '+esc(r.p+' '+r.f)+'">▶</button>':'')+'</td></tr>'}).join('')+'</table><p class="tip">'+esc(v.tip)+'</p><button class="btn allp">逐个播放</button></div>').join('');
+$('conj').innerHTML=D.conj.map((v,vi)=>'<div class="vcard" data-v="'+vi+'"><h3>'+pbtn(v.a,'播放 '+v.inf)+'<span class="inf" lang="fr">'+esc(v.inf)+'</span><span class="ipa">/'+esc(v.ipa)+'/</span></h3><div class="zh">'+esc(v.zh)+'</div><table>'+v.rows.map(r=>{return'<tr><td class="p" lang="fr">'+esc(r.p)+'</td><td lang="fr">'+hlEnd(r.f,v.inf,r.p)+'</td><td class="ipa">/'+esc(r.ipa)+'/</td><td>'+(r.a?'<button class="play sp" data-a="'+esc(r.a)+'" aria-label="播放 '+esc(r.p+' '+r.f)+'">▶</button>':(TTS.ok?'<button class="play sp ai" data-tts="'+esc(r.p.split(' / ')[0]+(r.p.endsWith('’')?'':' ')+r.f)+'" aria-label="AI 合成语音">▶</button>':''))+'</td></tr>'}).join('')+'</table><p class="tip">'+esc(v.tip)+'</p><button class="btn allp">逐个播放</button></div>').join('');
 function hlEnd(f,inf,p){if(['être','avoir','faire'].includes(inf))return esc(f);const P=p.split(' ')[0].replace('’','');let e='';
  if(P==='nous')e='ons';else if(P==='vous')e='ez';else if(P==='ils'){if(/(enn|ienn)ent$/.test(f)||/ennent$/.test(f))return esc(f.slice(0,f.lastIndexOf('nn')))+'<span class="end">nn</span>ent';e='ent'}
  else if(P==='il'){e=/[tde]$/.test(f)?f.slice(-1):''}else{e=f.endsWith('es')?'es':f.endsWith('s')?'s':f.endsWith('e')?'e':''}
  if(!e||!f.endsWith(e))return esc(f);return esc(f.slice(0,-e.length))+'<span class="end">'+e+'</span>'}
-$('conj').addEventListener('click',async e=>{const b=e.target.closest('.allp');if(!b)return;const c=b.closest('.vcard');for(const tr of c.querySelectorAll('tr')){const p=tr.querySelector('[data-a]');tr.classList.add('hl');if(p)await play(p.dataset.a,p);else await new Promise(r=>setTimeout(r,900));tr.classList.remove('hl')}});
+$('conj').addEventListener('click',async e=>{const b=e.target.closest('.allp');if(!b)return;const c=b.closest('.vcard');for(const tr of c.querySelectorAll('tr')){const p=tr.querySelector('[data-a]'),q=tr.querySelector('[data-tts]');tr.classList.add('hl');if(p)await play(p.dataset.a,p);else if(q)await speak(q.dataset.tts,q);else await new Promise(r=>setTimeout(r,900));tr.classList.remove('hl')}});
 // exBlank2
 makeEx('exBlank2',D.blank2,(b,i)=>sent(b.q,{pre:'<b>'+(i+1)+'.</b> '})+'<div class="blankq">→ <span lang="fr">'+esc(b.tpl).replace('___','<input type="text" autocomplete="off" spellcheck="false" lang="fr" aria-label="填动词">')+'</span> <span class="zh">'+esc(b.full.zh)+'</span></div><p class="fb"></p>',
  (b,el)=>{const ok=inputOk(el.querySelector('input'),[b.ans]);const fb=el.querySelector('.fb');fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=(ok?'✓ ':'答案：<b lang="fr">'+esc(b.ans)+'</b> · ')+'<span lang="fr">'+esc(b.full.fr)+'</span> /'+esc(b.full.ipa)+'/';return ok},
  (b,el)=>{const inp=el.querySelector('input');inp.value=b.ans;inp.className='right'});
-$('tcf').innerHTML=D.tcf.map(s=>sent(s,{noPlay:true})).join('');
+$('tcf').innerHTML=D.tcf.map(s=>sent(s)).join('');
 // ---------- test ----------
 function bank(){const Q=[];
  shuffle(D.p54.map((s,i)=>i)).slice(0,3).forEach(i=>{const s=D.p54[i];Q.push({h:'听录音：说话人用 tu 还是 vous？',a:s.item,o:['tu','vous'],r:s.ans,e:'原句：'+s.fr+'（'+s.zh+'）'})});
@@ -563,7 +574,7 @@ $('readlist').innerHTML=[...D.p54,...D.p55].map((s,i)=>sent(s,{pre:'<b>'+(i+1)+'
 // ---------- vocab ----------
 const cat=k=>{const i=D.lex[k].info;if(/^n\.m\.\/n\.f\./.test(i))return'mf';if(/^n\.m\./.test(i))return'm';if(/^n\.f\./.test(i))return'f';if(/^动词/.test(i))return'v';if(/疑问/.test(i)||['parce que','parce qu’'].includes(k))return'q';return'other'};
 const keys=Object.keys(D.lex).filter(k=>!/^\d+$/.test(k)).sort((a,b)=>a.localeCompare(b,'fr'));
-function vrender(f){$('vocab').innerHTML=keys.filter(k=>f==='all'||cat(k)===f||(f==='m'&&cat(k)==='mf')||(f==='f'&&cat(k)==='mf')).map(k=>{const x=D.lex[k],c=cat(k);const tag=c==='m'?'<span class="g m">m.</span>':c==='f'?'<span class="g f">f.</span>':c==='mf'?'<span class="g mf">m./f.</span>':c==='v'?'<span class="g v">v.</span>':'';return'<tr><td>'+pbtn(x.a,'播放 '+k)+'</td><td class="w" lang="fr">'+esc(k)+' '+tag+'</td><td class="ipa">/'+esc(x.ipa)+'/</td><td>'+esc(x.zh)+'</td><td class="info mini">'+esc(x.info)+(x.lemma?' · 原形 <b lang="fr">'+esc(x.lemma)+'</b>':'')+(x.a?'':' · 暂无单词录音')+'</td></tr>'}).join('')}
+function vrender(f){$('vocab').innerHTML=keys.filter(k=>f==='all'||cat(k)===f||(f==='m'&&cat(k)==='mf')||(f==='f'&&cat(k)==='mf')).map(k=>{const x=D.lex[k],c=cat(k);const tag=c==='m'?'<span class="g m">m.</span>':c==='f'?'<span class="g f">f.</span>':c==='mf'?'<span class="g mf">m./f.</span>':c==='v'?'<span class="g v">v.</span>':'';return'<tr><td>'+pbtn(x.a,'播放 '+k,k)+'</td><td class="w" lang="fr">'+esc(k)+' '+tag+'</td><td class="ipa">/'+esc(x.ipa)+'/</td><td>'+esc(x.zh)+'</td><td class="info mini">'+esc(x.info)+(x.lemma?' · 原形 <b lang="fr">'+esc(x.lemma)+'</b>':'')+(x.a?'':' · 紫色按钮为 AI 合成语音')+'</td></tr>'}).join('')}
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;$('filters').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));vrender(b.dataset.f)});vrender('all');
 }
 </script>
