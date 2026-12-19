@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A0 第三课 · 辅音与拼读（重做版）</title>
+<meta name="description" content="法语 A0 第三课：辅音拼写规则、法语 r、双辅音、问候语和 aller 变位，带音标、中文、阴阳性、练习、测试和录音对比。">
+<style>
+:root{--bg:#f7f5ee;--card:#fff;--ink:#1d2a26;--mute:#5b6762;--line:#d9dfd8;--accent:#1f5c4d;--accent2:#c8553d;--m:#2b6cb0;--f:#c2417b;--ok:#2f855a;--bad:#c53030;--hl:#fff1b8}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.65 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
+header.top{position:sticky;top:0;z-index:20;background:rgba(247,245,238,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar{max-width:980px;margin:auto;padding:8px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar b{color:var(--accent)}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.bar nav a{font-size:14px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--ink);text-decoration:none;background:#fff}
+.bar nav a:hover{border-color:var(--accent)}
+.bar select{font:inherit;font-size:14px;padding:2px 6px;border-radius:8px;border:1px solid var(--line);max-width:210px}
+main{max-width:980px;margin:auto;padding:20px 16px 80px}
+h1{font-size:32px;margin:10px 0 4px;line-height:1.25}
+h2{font-size:25px;margin:42px 0 10px;padding-top:8px;border-top:3px solid var(--accent);color:var(--accent)}
+h3{font-size:19px;margin:22px 0 8px}
+.lead{color:var(--mute)}
+.hero{display:flex;gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.hero .big{font-size:64px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0}
+.steps div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:14px}
+.steps div b{display:block;color:var(--accent);font-size:15px}
+.rule{background:#fff;border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:14px;padding:14px 16px;margin:16px 0;animation:fadein .5s both}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}}
+.rule .head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.rule .spell{font-size:26px;font-weight:700;color:var(--accent2);font-family:Georgia,serif}
+.rule .arrow{font-size:22px;color:var(--mute)}
+.rule .snd{font-size:24px;font-family:"Doulos SIL","Charis SIL","Lucida Sans Unicode",serif;color:var(--accent)}
+.tip{background:var(--hl);border-radius:10px;padding:6px 10px;margin:8px 0;font-size:15px}
+.tip::before{content:"🧠 口诀：";font-weight:700}
+.note{font-size:14px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;position:relative;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.card .pic{font-size:38px;line-height:1.1;display:inline-block}
+.card:hover .pic{animation:wiggle .6s}
+@keyframes wiggle{25%{transform:rotate(-10deg) scale(1.1)}75%{transform:rotate(10deg) scale(1.1)}}
+.card .w{font-size:22px;font-weight:700;font-family:Georgia,serif}
+.card .w mark{background:none;color:var(--accent2);text-decoration:underline 3px;text-underline-offset:4px}
+.card .ipa{font-family:"Doulos SIL","Charis SIL","Lucida Sans Unicode",serif;color:var(--accent)}
+.card .zh{font-size:15px}
+.card .info{font-size:13px;color:var(--mute)}
+.g{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 6px;margin-left:4px;vertical-align:middle;color:#fff}
+.g.m{background:var(--m)}.g.f{background:var(--f)}.g.mf{background:linear-gradient(90deg,var(--m),var(--f))}.g.v{background:#6b46c1}.g.o{background:#718096}
+.play{border:0;border-radius:99px;padding:3px 10px;font:inherit;font-size:13px;cursor:pointer;background:#e6f0ec;color:var(--accent)}
+.play.ai{background:#efe9fb;color:#5b3fa8}
+.play:active{transform:scale(.95)}
+.play.on{animation:pulse .8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(31,92,77,.18)}}
+.card .play{position:absolute;top:10px;right:10px}
+.legend{font-size:14px;display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}
+table.conj{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;margin:8px 0}
+table.conj td,table.conj th{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left}
+table.conj th{background:#eef3f0;font-size:15px}
+table.conj td.ipa{font-family:"Doulos SIL","Charis SIL","Lucida Sans Unicode",serif;color:var(--accent)}
+.verbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.verb{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.verb h4{margin:0 0 4px;font-size:20px;font-family:Georgia,serif}
+.mouthbox{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;margin:10px 0}
+.mouth{text-align:center;font-size:14px;cursor:pointer}
+.mouth svg{width:120px;height:90px;display:block;margin:auto}
+.mouth .lip{transition:all .5s}
+.mouth.anim .inner{animation:speak 1.2s ease-in-out 2}
+@keyframes speak{50%{transform:scaleY(.35)}}
+.inner{transform-origin:60px 45px;transform-box:view-box}
+.drill{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.opts button{font:inherit;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:#fff;cursor:pointer}
+.opts button.right{border-color:var(--ok);background:#e6f6ec}
+.opts button.wrong{border-color:var(--bad);background:#fdecec}
+.btn{font:inherit;padding:8px 16px;border-radius:10px;border:0;background:var(--accent);color:#fff;cursor:pointer}
+.btn.sec{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.q .qh{font-weight:600}
+.q .cat{font-size:12px;color:#fff;background:var(--accent);border-radius:6px;padding:1px 7px;margin-right:6px}
+.q.done.ok{border-color:var(--ok)}.q.done.no{border-color:var(--bad)}
+.q .exp{display:none;margin-top:8px;font-size:15px;background:#f3f6f4;border-radius:8px;padding:8px}
+.q.done .exp{display:block}
+.q input[type=text]{font:inherit;padding:6px 10px;border-radius:8px;border:2px solid var(--line);width:180px}
+.q label{display:inline-block;margin:4px 10px 4px 0;cursor:pointer}
+.score{background:#fff;border:2px solid var(--accent);border-radius:14px;padding:14px;margin:14px 0;display:none}
+.score .bars div{display:flex;align-items:center;gap:8px;font-size:14px;margin:4px 0}
+.score .bars i{display:block;height:10px;border-radius:5px;background:var(--accent);transition:width 1s}
+.score .bars span.t{width:120px}
+.score .bars span.track{flex:1;background:#e5ebe7;border-radius:5px}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+details summary{cursor:pointer;font-weight:600}
+ol.key li{margin:4px 0}
+.rec{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.flash{perspective:800px;width:260px;height:170px;margin:12px auto;cursor:pointer}
+.flash .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flash.flip .in{transform:rotateY(180deg)}
+.flash .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;background:#fff;border:2px solid var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px}
+.flash .back{transform:rotateY(180deg);background:#f0f7f4}
+.flash .face .w{font-size:30px;font-family:Georgia,serif;font-weight:700}
+footer{max-width:980px;margin:auto;padding:20px 16px 60px;font-size:13px;color:var(--mute)}
+.svgwrap{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;text-align:center}
+.blocks{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;align-items:center;font-size:20px;margin:8px 0}
+.blocks span{display:inline-block;padding:6px 10px;border-radius:10px;background:#e6f0ec;animation:pop .5s both}
+.blocks span.op{background:none;font-weight:700}
+@keyframes pop{from{transform:scale(0)}70%{transform:scale(1.15)}}
+@media(max-width:600px){h1{font-size:26px}.card .w{font-size:20px}.bar select{max-width:140px}}
+
+.line{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0;transition:background .3s}
+.line.cur{background:var(--hl)}
+.line .who{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--accent2);border-radius:6px;padding:0 6px;margin-right:6px}
+.line .fr{font-size:19px;font-family:Georgia,serif}
+.line .ipa{font-family:"Doulos SIL","Charis SIL","Lucida Sans Unicode",serif;color:var(--accent);font-size:15px}
+.line .zh{font-size:15px;color:var(--mute)}
+.nozh .zh,.noipa .ipa{filter:blur(5px)}.nozh .zh:hover,.noipa .ipa:hover{filter:none}
+table.t{border-collapse:collapse;width:100%;background:#fff;margin:8px 0}table.t td,table.t th{border:1px solid var(--line);padding:5px 8px;text-align:left}table.t th{background:#eef3f0}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar"><a href="./" class="note" style="text-decoration:none">← 目录</a><b>🇫🇷 A0 第三课</b><nav id="nav"></nav>
+<label class="note">语速 <select id="speed"><option value="1">1×</option><option value="0.8">0.8×</option><option value="0.65">0.65×</option></select></label>
+<label class="note">AI 声音 <select id="voice"><option value="">自动选最好的法语声音</option></select></label>
+</div></header>
+<main id="app"></main>
+<footer id="foot"></footer>
+<script type="application/json" id="lesson">{"slug": "a0-lecon-3-consonnes", "short": "A0 第三课", "title": "A0 第三课 · 辅音与拼读（重做版）", "subtitle": "看拼写记规则：/k/ /ɡ/ /ʒ/ /z/、ti 读 /sj/、法语 r、双辅音，加问候和 aller。", "desc": "法语 A0 第三课：辅音拼写规则、法语 r、双辅音、问候语和 aller 变位，带音标、中文、阴阳性、练习、测试和录音对比。", "hero": "👄", "intro": "这一课学辅音怎么从拼写读出来。每个词都有音标、中文，名词标了阴阳性。先看规则，再点读跟读，最后做测试和录音。", "howto": [["看规则", "每节先读拼写规则"], ["点读", "每个词听两遍，跟读"], ["听辨", "做随练随看答案的练习"], ["测试", "交卷看分数和解析"], ["录音", "录自己读的，和示范比"]], "sections": [{"id": "k", "nav": "/k/", "title": "一、/k/ 的拼写（c、qu、k）", "type": "rules", "rules": [{"spell": "读课件词例", "sound": "/k/", "explain": "c 在 a、o、u 前常读 /k/。qu 在 qui、que、phoque 里合起来读 /k/。听 sac、coq、pic，注意它们词尾的 /k/ 也发音。", "items": [{"w": "la caméra", "ipa": "la ka.me.ʁa", "zh": "摄像机", "pic": "📷", "g": "f", "hl": "c", "a": null}, {"w": "à côté", "ipa": "a ko.te", "zh": "在旁边", "pic": "↔️", "hl": "c", "a": null, "info": "介词短语：在旁边"}, {"w": "un sac", "ipa": "œ̃ sak", "zh": "包；袋子", "pic": "👜", "g": "m", "hl": "c", "a": null}, {"w": "un coq", "ipa": "œ̃ kɔk", "zh": "公鸡", "pic": "🐓", "g": "m", "hl": "c", "a": null}, {"w": "le pic", "ipa": "lə pik", "zh": "尖峰；镐", "pic": "🐦", "g": "m", "hl": "c", "a": null, "info": "啄木鸟；山峰"}, {"w": "qui", "ipa": "ki", "zh": "谁", "pic": "🙋", "hl": "qu", "a": null, "info": "疑问代词"}, {"w": "que", "ipa": "kə", "zh": "什么；引导从句的「……」", "pic": "❔", "hl": "qu", "a": null, "info": "疑问代词/连词"}, {"w": "qu’il", "ipa": "kil", "zh": "que il 的省音形式，如「他……」", "pic": "👨", "hl": "qu", "a": null, "info": "que + il 省音"}, {"w": "qu’elle", "ipa": "kɛl", "zh": "que elle 的省音形式，如「她……」", "pic": "👩", "hl": "qu", "a": null, "info": "que + elle 省音"}, {"w": "un phoque", "ipa": "œ̃ fɔk", "zh": "海豹", "pic": "🦭", "g": "m", "hl": "qu", "a": null}, {"w": "un lac", "ipa": "œ̃ lak", "zh": "湖", "pic": "🏞️", "g": "m", "hl": "c", "a": null}], "note": "发 /k/ 时舌后部短暂顶住软腭，再松开。把手指放在喉咙上，对比下一节的 /ɡ/。", "tip": "摸喉咙：/k/ 不振动。"}, {"spell": "听词首、词中、词尾", "sound": "/k/", "explain": "找出三个词里的 /k/，从前到后各出现一次。", "items": [{"w": "un cahier", "ipa": "œ̃ ka.je", "zh": "笔记本", "pic": "📓", "g": "m", "hl": "c", "a": null}, {"w": "la récréation", "ipa": "la ʁe.kʁe.a.sjɔ̃", "zh": "课间休息", "pic": "🛝", "g": "f", "hl": "c", "a": null}, {"w": "le parc", "ipa": "lə paʁk", "zh": "公园", "pic": "🌳", "g": "m", "hl": "c", "a": null}]}]}, {"id": "g", "nav": "/ɡ/", "title": "二、/ɡ/ 的拼写（ga、go、gu；gue、gui）", "type": "rules", "rules": [{"spell": "g 在 a、o、u 前", "sound": "/ɡ/", "explain": "/k/ 和 /ɡ/ 的发音部位相同，/ɡ/ 会让声带振动。g 在 a、o、u 前通常读 /ɡ/。gue、gui 里的 u 通常只负责保留硬音。", "items": [{"w": "la virgule", "ipa": "la viʁ.ɡyl", "zh": "逗号", "pic": "✏️", "g": "f", "hl": "g", "a": null}, {"w": "ma figure", "ipa": "ma fi.ɡyʁ", "zh": "我的脸；我的外形", "pic": "🙂", "g": "f", "hl": "g", "a": null, "info": "ma = 我的（阴性）"}, {"w": "un régal", "ipa": "œ̃ ʁe.ɡal", "zh": "美味；享受", "pic": "😋", "g": "m", "hl": "g", "a": null}, {"w": "elle ligote", "ipa": "ɛl li.ɡɔt", "zh": "她把人或物绑起来", "pic": "🪢", "g": "v", "hl": "g", "a": null, "info": "ligoter 捆绑，第一组动词"}, {"w": "le regard", "ipa": "lə ʁə.ɡaʁ", "zh": "目光；眼神", "pic": "👀", "g": "m", "hl": "g", "a": null}, {"w": "la gamine", "ipa": "la ɡa.min", "zh": "小女孩（口语）", "pic": "👧", "g": "f", "hl": "g", "a": null, "info": "小姑娘（口语）"}, {"w": "un légume", "ipa": "œ̃ le.ɡym", "zh": "一种蔬菜", "pic": "🥕", "g": "m", "hl": "g", "a": null}, {"w": "ma gomme", "ipa": "ma ɡɔm", "zh": "我的橡皮擦", "pic": "🧽", "g": "f", "hl": "g", "a": null}], "note": "朗读 virgule、figure、gomme，比较舌位相同但声带有振动的 /ɡ/。", "tip": "同一个舌位，加上声带振动就是 /ɡ/。"}, {"spell": "gue、gui 保持硬音", "sound": "/ɡ/", "explain": "guitare 是 /ɡi/ 开头，guêpe 是 /ɡɛ/ 开头。发 /ɡ/ 后直接进入后面的元音。", "items": [{"w": "la vague", "ipa": "la vaɡ", "zh": "波浪", "pic": "🌊", "g": "f", "hl": "gu", "a": null}, {"w": "la guitare", "ipa": "la ɡi.taʁ", "zh": "吉他", "pic": "🎸", "g": "f", "hl": "gu", "a": null}, {"w": "ma bague", "ipa": "ma baɡ", "zh": "我的戒指", "pic": "💍", "g": "f", "hl": "gu", "a": null}, {"w": "une guêpe", "ipa": "yn ɡɛp", "zh": "一只黄蜂", "pic": "🐝", "g": "f", "hl": "gu", "a": null}]}, {"spell": "带冠词再读一遍", "sound": "/ɡ/", "explain": "", "items": [{"w": "une guitare", "ipa": "yn ɡi.taʁ", "zh": "一把吉他", "pic": "🎸", "g": "f", "hl": "gu", "a": null}, {"w": "les légumes", "ipa": "le le.ɡym", "zh": "蔬菜（复数）", "pic": "🥦", "g": "m", "hl": "gu", "a": null, "info": "les = 复数定冠词"}, {"w": "une bague", "ipa": "yn baɡ", "zh": "一枚戒指", "pic": "💍", "g": "f", "hl": "gu", "a": null}]}]}, {"id": "zh", "nav": "/ʒ/", "title": "三、/ʒ/ 的拼写（j、ge、gi、gy）", "type": "rules", "rules": [{"spell": "j 的词例", "sound": "/ʒ/", "explain": "j 通常读 /ʒ/，g 在 e、i、y 前通常也读 /ʒ/。读 garage 时，前一个 g 是 /ɡ/，后一个 g 是 /ʒ/。发 /ʒ/ 可以先发 /ʃ/，保持舌位再加上声带振动。", "items": [{"w": "la jupe", "ipa": "la ʒyp", "zh": "裙子", "pic": "👗", "g": "f", "hl": "j", "a": null}, {"w": "le judo", "ipa": "lə ʒy.do", "zh": "柔道", "pic": "🥋", "g": "m", "hl": "j", "a": null}, {"w": "un juré", "ipa": "œ̃ ʒy.ʁe", "zh": "一名陪审员", "pic": "⚖️", "g": "m", "hl": "j", "a": null}, {"w": "le javelot", "ipa": "lə ʒa.və.lo", "zh": "标枪", "pic": "🏹", "g": "m", "hl": "j", "a": null}, {"w": "déjà", "ipa": "de.ʒa", "zh": "已经", "pic": "⏱️", "hl": "j", "a": null, "info": "副词"}, {"w": "le pyjama", "ipa": "lə pi.ʒa.ma", "zh": "睡衣", "pic": "🛌", "g": "m", "hl": "j", "a": null}, {"w": "mijoté", "ipa": "mi.ʒɔ.te", "zh": "慢炖的", "pic": "🍲", "hl": "j", "a": null, "info": "形容词（mijoter 的过去分词）"}, {"w": "cajolé", "ipa": "ka.ʒɔ.le", "zh": "被哄着的；受到宠爱的", "pic": "🤗", "hl": "j", "a": null, "info": "形容词（cajoler 的过去分词）"}, {"w": "joli", "ipa": "ʒɔ.li", "zh": "好看的", "pic": "🌸", "hl": "j", "a": null, "info": "形容词，阴性 jolie"}, {"w": "juste", "ipa": "ʒyst", "zh": "正确的；刚好", "pic": "✅", "hl": "j", "a": null, "info": "形容词/副词"}, {"w": "le jus", "ipa": "lə ʒy", "zh": "果汁；汁液", "pic": "🧃", "g": "m", "hl": "j", "a": null}, {"w": "une jupe", "ipa": "yn ʒyp", "zh": "一条裙子", "pic": "👗", "g": "f", "hl": "j", "a": null}, {"w": "un pyjama", "ipa": "œ̃ pi.ʒa.ma", "zh": "一套睡衣", "pic": "🛌", "g": "m", "hl": "j", "a": null}], "note": "词首 jupe、词中 pyjama 都有 /ʒ/。", "tip": "先发 /ʃ/（“嘘”），再让喉咙振动。"}, {"spell": "对比 g 的两种读法", "sound": "/ʒ/", "explain": "galope、gare 开头读 /ɡ/。génial、gendarme、gitan 开头读 /ʒ/。guidon 和 guirlande 用 gu 保留 /ɡ/。", "items": [{"w": "il galope", "ipa": "il ɡa.lɔp", "zh": "他或它飞奔", "pic": "🐎", "g": "v", "hl": "g", "a": null, "info": "galoper 飞奔，第一组动词"}, {"w": "le guidon", "ipa": "lə ɡi.dɔ̃", "zh": "车把", "pic": "🚲", "g": "m", "hl": "gu", "a": null}, {"w": "génial", "ipa": "ʒe.njal", "zh": "很棒的", "pic": "🤩", "hl": "g", "a": null, "info": "形容词，阴性 géniale"}, {"w": "le gendarme", "ipa": "lə ʒɑ̃.daʁm", "zh": "宪兵", "pic": "👮", "g": "m", "hl": "g", "a": null}, {"w": "gelé", "ipa": "ʒə.le", "zh": "冻住的", "pic": "🧊", "hl": "g", "a": null, "info": "形容词，阴性 gelée"}, {"w": "la gare", "ipa": "la ɡaʁ", "zh": "火车站", "pic": "🚉", "g": "f", "hl": "g", "a": null}, {"w": "un gitan", "ipa": "œ̃ ʒi.tɑ̃", "zh": "一位伊比利亚罗姆人（阳性）", "pic": "🧑", "g": "m", "hl": "g", "a": null, "info": "阴性 une gitane"}, {"w": "agité", "ipa": "a.ʒi.te", "zh": "躁动的；激动的", "pic": "😵‍💫", "hl": "g", "a": null, "info": "形容词，阴性 agitée"}, {"w": "le garage", "ipa": "lə ɡa.ʁaʒ", "zh": "车库；修车厂", "pic": "🔧", "g": "m", "hl": "g", "a": null}, {"w": "la guirlande", "ipa": "la ɡiʁ.lɑ̃d", "zh": "装饰彩带；花环", "pic": "🎄", "g": "f", "hl": "gu", "a": null}]}, {"spell": "ge 与后面的元音", "sound": "/ʒ/", "explain": "nageoire 的 e 保住了 /ʒ/，所以 geoi 连在一起听是 /ʒwa/。", "items": [{"w": "un genou", "ipa": "œ̃ ʒə.nu", "zh": "一个膝盖", "pic": "🦵", "g": "m", "hl": "g", "a": null, "info": "复数 genoux"}, {"w": "une nageoire", "ipa": "yn na.ʒwaʁ", "zh": "一片鱼鳍", "pic": "🐟", "g": "f", "hl": "ge", "a": null}, {"w": "un garage", "ipa": "œ̃ ɡa.ʁaʒ", "zh": "一个车库", "pic": "🚗", "g": "m", "hl": "g", "a": null}]}]}, {"id": "z", "nav": "/z/", "title": "四、/z/ 的拼写（z；元音 + s + 元音）", "type": "rules", "rules": [{"spell": "听 z 和元音间的 s", "sound": "/z/", "explain": "z 一般读 /z/。两个元音字母之间的单写 s 通常也读 /z/，例如 chaise。双写 ss 常读 /s/。练习时用手摸喉咙，对比 /s/ 和 /z/。", "items": [{"w": "le fusil", "ipa": "lə fy.zi", "zh": "步枪", "pic": "🔫", "g": "m", "hl": "s", "a": null, "info": "词尾 l 不发音"}, {"w": "le visage", "ipa": "lə vi.zaʒ", "zh": "脸", "pic": "🙂", "g": "m", "hl": "s", "a": null}, {"w": "le zoo", "ipa": "lə zo ～ lə zo.o", "zh": "动物园", "pic": "🦁", "g": "m", "hl": "z", "a": null}, {"w": "le zébu", "ipa": "lə ze.by", "zh": "瘤牛", "pic": "🐂", "g": "m", "hl": "z", "a": null}, {"w": "la chaise", "ipa": "la ʃɛz", "zh": "椅子", "pic": "🪑", "g": "f", "hl": "s", "a": null}, {"w": "la punaise", "ipa": "la py.nɛz", "zh": "图钉；臭虫", "pic": "📌", "g": "f", "hl": "s", "a": null}, {"w": "la valise", "ipa": "la va.liz", "zh": "行李箱", "pic": "🧳", "g": "f", "hl": "s", "a": null}, {"w": "le zèbre", "ipa": "lə zɛbʁ", "zh": "斑马", "pic": "🦓", "g": "m", "hl": "z", "a": null}, {"w": "une usine", "ipa": "y.ny.zin", "zh": "一家工厂", "pic": "🏭", "g": "f", "hl": "s", "a": null}, {"w": "zéro", "ipa": "ze.ʁo", "zh": "零", "pic": "0️⃣", "g": "m", "hl": "z", "a": null, "info": "数词；作名词为阳性"}, {"w": "l’agrafeuse", "ipa": "la.ɡʁa.føz", "zh": "订书机", "pic": "📎", "g": "f", "hl": "s", "a": null}, {"w": "l’ardoise", "ipa": "laʁ.dwaz", "zh": "石板；小黑板", "pic": "🪨", "g": "f", "hl": "s", "a": null}, {"w": "dizaine", "ipa": "di.zɛn", "zh": "十个左右；一组十个", "pic": "🔟", "g": "f", "hl": "z", "a": null, "info": "une dizaine"}, {"w": "bizarre", "ipa": "bi.zaʁ", "zh": "奇怪的", "pic": "🤨", "hl": "z", "a": null, "info": "形容词，阴阳同形"}, {"w": "zone", "ipa": "zon", "zh": "区域", "pic": "🗺️", "g": "f", "hl": "z", "a": null, "info": "une zone"}], "note": "先听单词，再遮住音标和中文，找出拼写里的发音线索。", "tip": "像蜜蜂“嗡”的 /z/，喉咙振动。"}, {"spell": "听词首、词中、词尾", "sound": "/z/", "explain": "", "items": [{"w": "un zèbre", "ipa": "œ̃ zɛbʁ", "zh": "一匹斑马", "pic": "🦓", "g": "m", "hl": "z", "a": null}, {"w": "un lézard", "ipa": "œ̃ le.zaʁ", "zh": "一只蜥蜴", "pic": "🦎", "g": "m", "hl": "z", "a": null}, {"w": "une valise", "ipa": "yn va.liz", "zh": "一个行李箱", "pic": "🧳", "g": "f", "hl": "s", "a": null}]}]}, {"id": "ti", "nav": "ti 何时读 /sj/", "title": "五、ti 何时读 /sj/（常见词尾 -tion、-tiel、-tieux）", "type": "rules", "rules": [{"spell": "练 -tion、-tieux、-tiel", "sound": "/sj/", "explain": "direction、patience、essentiel 的 ti 在这里读 /sj/。这条规律有例外，例如 question 读 /kɛs.tjɔ̃/，tétine 里的 ti 读 /ti/。", "items": [{"w": "la direction", "ipa": "la di.ʁɛk.sjɔ̃", "zh": "方向；管理部门", "pic": "🧭", "g": "f", "hl": "ti", "a": null}, {"w": "l’addition", "ipa": "la.di.sjɔ̃", "zh": "加法；账单", "pic": "🧾", "g": "f", "hl": "ti", "a": null}, {"w": "minutieux", "ipa": "mi.ny.sjø", "zh": "细致的", "pic": "🔍", "hl": "ti", "a": null, "info": "形容词，阴性 minutieuse"}, {"w": "la récréation", "ipa": "la ʁe.kʁe.a.sjɔ̃", "zh": "课间休息", "pic": "🛝", "g": "f", "hl": "ti", "a": null}, {"w": "l’essentiel", "ipa": "le.sɑ̃.sjɛl", "zh": "最重要的部分", "pic": "⭐", "g": "m", "hl": "ti", "a": null}], "tip": "看到 -tion 先读 /sjɔ̃/，question 例外。"}, {"spell": "听同一个音出现在不同词里", "sound": "/sj/", "explain": "mes initiales 中，mes 末尾的 s 和 i 之间有 /z/ 连诵。", "items": [{"w": "mes initiales", "ipa": "me.zi.ni.sjal", "zh": "我的姓名首字母", "pic": "🅰️", "g": "f", "hl": "ti", "a": null, "info": "mes = 我的（复数）"}, {"w": "l’inondation", "ipa": "li.nɔ̃.da.sjɔ̃", "zh": "洪水；水灾", "pic": "🌊", "g": "f", "hl": "ti", "a": null}, {"w": "ma collection", "ipa": "ma kɔ.lɛk.sjɔ̃", "zh": "我的收藏", "pic": "🗂️", "g": "f", "hl": "ti", "a": null}, {"w": "la patience", "ipa": "la pa.sjɑ̃s", "zh": "耐心", "pic": "⏳", "g": "f", "hl": "ti", "a": null}, {"w": "la circulation", "ipa": "la siʁ.ky.la.sjɔ̃", "zh": "交通；流通", "pic": "🚦", "g": "f", "hl": "ti", "a": null}]}, {"spell": "再练五个词组", "sound": "/sj/", "explain": "ton dictionnaire 的 ti 读 /sj/，并连着听后面的鼻元音 /ɔ̃/。最后对比 question 和 tétine。", "items": [{"w": "ton dictionnaire", "ipa": "tɔ̃ dik.sjɔ.nɛʁ", "zh": "你的词典", "pic": "📖", "g": "m", "hl": "ti", "a": null, "info": "ton = 你的（阳性）"}, {"w": "mes émotions", "ipa": "me.ze.mɔ.sjɔ̃", "zh": "我的情绪", "pic": "😊", "g": "f", "hl": "ti", "a": null}, {"w": "l’hésitation", "ipa": "le.zi.ta.sjɔ̃", "zh": "犹豫", "pic": "🤔", "g": "f", "hl": "ti", "a": null, "info": "h 不发音"}, {"w": "l’acrobatie", "ipa": "la.kʁɔ.ba.si", "zh": "杂技；高难度技巧", "pic": "🤸", "g": "f", "hl": "ti", "a": null}, {"w": "une soustraction", "ipa": "yn sus.tʁak.sjɔ̃", "zh": "一道减法", "pic": "➖", "g": "f", "hl": "ti", "a": null}, {"w": "question", "ipa": "kɛs.tjɔ̃", "zh": "问题（此处 ti 读 /tj/）", "pic": "❓", "g": "f", "hl": "ti", "a": null, "info": "une question"}, {"w": "tétine", "ipa": "te.tin", "zh": "奶嘴（此处 ti 读 /ti/）", "pic": "🍼", "g": "f", "hl": "ti", "a": null, "info": "une tétine"}]}]}, {"id": "r", "nav": "法语 r", "title": "六、法语 r（/ʁ/ 在词首、词中、词尾）", "type": "rules", "rules": [{"spell": "听词首和词尾的 r", "sound": "/ʁ/", "explain": "让舌根轻轻接近小舌一带，再放气。听 rue 的 /ʁ/ 起音和 rire 的尾音。摩擦有强有弱，跟着示范轻轻发就好。", "items": [{"w": "le rire", "ipa": "lə ʁiʁ", "zh": "笑声", "pic": "😂", "g": "m", "hl": "r", "a": null}, {"w": "le sirop", "ipa": "lə si.ʁo", "zh": "糖浆", "pic": "🍯", "g": "m", "hl": "r", "a": null}, {"w": "le rat", "ipa": "lə ʁa", "zh": "老鼠", "pic": "🐀", "g": "m", "hl": "r", "a": null}, {"w": "rare", "ipa": "ʁaʁ", "zh": "稀有的", "pic": "💎", "hl": "r", "a": null, "info": "形容词，阴阳同形"}, {"w": "le ressort", "ipa": "lə ʁə.sɔʁ", "zh": "弹簧", "pic": "🌀", "g": "m", "hl": "r", "a": null}, {"w": "salir", "ipa": "sa.liʁ", "zh": "弄脏", "pic": "🫠", "g": "v", "hl": "r", "a": null, "info": "第二组动词：je salis"}, {"w": "la salière", "ipa": "la sa.ljɛʁ", "zh": "盐瓶", "pic": "🧂", "g": "f", "hl": "r", "a": null}, {"w": "la rue", "ipa": "la ʁy", "zh": "街道", "pic": "🛣️", "g": "f", "hl": "r", "a": null}, {"w": "réussir", "ipa": "ʁe.y.siʁ", "zh": "成功；通过", "pic": "🏆", "g": "v", "hl": "r", "a": null, "info": "第二组动词：je réussis"}], "note": "rire 有两个 /ʁ/。sirop 的尾字母 p 不发音，rat、ressort 的尾字母 t 也不发音。", "tip": "像轻轻漱口，舌尖放在下齿后。"}, {"spell": "换个位置继续读", "sound": "/ʁ/", "explain": "regarder 的首字母 r 发音，末尾 -er 读 /e/；voiture 中的词尾 /ʁ/ 则能听到。", "items": [{"w": "regarder", "ipa": "ʁə.ɡaʁ.de", "zh": "看；观看", "pic": "👀", "g": "v", "hl": "r", "a": null, "info": "第一组动词：je regarde"}, {"w": "un garçon", "ipa": "œ̃ ɡaʁ.sɔ̃", "zh": "一个男孩", "pic": "👦", "g": "m", "hl": "r", "a": null}, {"w": "une voiture", "ipa": "yn vwa.tyʁ", "zh": "一辆汽车", "pic": "🚗", "g": "f", "hl": "r", "a": null}]}]}, {"id": "clusters-r", "nav": "双辅音 + r", "title": "七、双辅音 + r（pr、br、tr、dr、cr、gr、fr、vr）", "type": "rules", "rules": [{"spell": "位置对比 · 第一列", "sound": "辅音 + /ʁ/", "explain": "pr、tr 等两个辅音紧接着发。先读 /tʁ/ 再接元音 /o/，就是 trop /tʁo/。对比 tortue /tɔʁ.ty/，元音和 r 的顺序变了。", "items": [{"w": "carte", "ipa": "kaʁt", "zh": "卡片；地图", "pic": "🗺️", "g": "f", "hl": "r", "a": null, "info": "une carte"}, {"w": "crabe", "ipa": "kʁab", "zh": "螃蟹", "pic": "🦀", "g": "m", "hl": "r", "a": null, "info": "un crabe"}, {"w": "propre", "ipa": "pʁɔpʁ", "zh": "干净的；自己的", "pic": "🧼", "hl": "r", "a": null, "info": "形容词，阴阳同形"}, {"w": "porte", "ipa": "pɔʁt", "zh": "门", "pic": "🚪", "g": "f", "hl": "r", "a": null, "info": "une porte"}, {"w": "brodé", "ipa": "bʁɔ.de", "zh": "刺绣的", "pic": "🧵", "hl": "r", "a": null, "info": "形容词，阴性 brodée"}, {"w": "bordure", "ipa": "bɔʁ.dyʁ", "zh": "边缘；镶边", "pic": "🖼️", "g": "f", "hl": "r", "a": null, "info": "une bordure"}], "note": "用 carte /kaʁt/ 和 crabe /kʁab/ 听清 /ʁ/ 在元音前还是后。", "tip": "两个辅音中间不加“额”。"}, {"spell": "位置对比 · 第二列", "sound": "辅音 + /ʁ/", "explain": "", "items": [{"w": "drôle", "ipa": "dʁol", "zh": "有趣的；古怪的", "pic": "🤡", "hl": "r", "a": null, "info": "形容词，阴阳同形"}, {"w": "dormir", "ipa": "dɔʁ.miʁ", "zh": "睡觉", "pic": "😴", "g": "v", "hl": "r", "a": null, "info": "不规则：je dors"}, {"w": "tortue", "ipa": "tɔʁ.ty", "zh": "乌龟", "pic": "🐢", "g": "f", "hl": "r", "a": null, "info": "une tortue"}, {"w": "trop", "ipa": "tʁo", "zh": "太；过于", "pic": "📈", "hl": "r", "a": null, "info": "副词"}, {"w": "avril", "ipa": "a.vʁil", "zh": "四月", "pic": "🌷", "g": "m", "hl": "r", "a": null, "info": "月份都是阳性"}, {"w": "virgule", "ipa": "viʁ.ɡyl", "zh": "逗号", "pic": "✏️", "g": "f", "hl": "r", "a": null, "info": "une virgule"}]}, {"spell": "位置对比 · 第三列", "sound": "辅音 + /ʁ/", "explain": "", "items": [{"w": "grave", "ipa": "ɡʁav", "zh": "严重的；低沉的", "pic": "⚠️", "hl": "r", "a": null, "info": "形容词，阴阳同形"}, {"w": "garde", "ipa": "ɡaʁd", "zh": "看守；警卫", "pic": "💂", "g": "m", "hl": "r", "a": null, "info": "un garde 警卫；la garde 看守"}, {"w": "frotté", "ipa": "fʁɔ.te", "zh": "擦过的", "pic": "🧽", "hl": "r", "a": null, "info": "形容词，阴性 frottée"}, {"w": "forte", "ipa": "fɔʁt", "zh": "强的（阴性）", "pic": "💪", "hl": "r", "a": null, "info": "形容词阴性，阳性 fort"}, {"w": "crocodile", "ipa": "kʁɔ.kɔ.dil", "zh": "鳄鱼", "pic": "🐊", "g": "m", "hl": "r", "a": null, "info": "un crocodile"}, {"w": "corde", "ipa": "kɔʁd", "zh": "绳子", "pic": "🪢", "g": "f", "hl": "r", "a": null, "info": "une corde"}]}, {"spell": "在词中练两个辅音", "sound": "辅音 + /ʁ/", "explain": "注意 drap 的 p、abricot 的 t、bras 的 s 在这些单读示范中不发音。", "items": [{"w": "le drap", "ipa": "lə dʁa", "zh": "床单", "pic": "🛏️", "g": "m", "hl": "dr", "a": null}, {"w": "des livres", "ipa": "de livʁ", "zh": "一些书", "pic": "📚", "g": "m", "hl": "vr", "a": null, "info": "des = 不定冠词复数"}, {"w": "l’écriture", "ipa": "le.kʁi.tyʁ", "zh": "书写；笔迹", "pic": "✍️", "g": "f", "hl": "cr", "a": null}, {"w": "un abricot", "ipa": "œ̃.na.bʁi.ko", "zh": "一个杏子", "pic": "🍑", "g": "m", "hl": "br", "a": null, "info": "un 和 abricot 连诵 /n/"}, {"w": "le bras", "ipa": "lə bʁa", "zh": "手臂", "pic": "💪", "g": "m", "hl": "br", "a": null}, {"w": "le cadre", "ipa": "lə kadʁ", "zh": "框架；相框", "pic": "🖼️", "g": "m", "hl": "dr", "a": null}, {"w": "une promenade", "ipa": "yn pʁɔ.mə.nad", "zh": "一次散步", "pic": "🚶", "g": "f", "hl": "pr", "a": null}, {"w": "ses brebis", "ipa": "se bʁə.bi", "zh": "他或她的母羊", "pic": "🐑", "g": "f", "hl": "br", "a": null}, {"w": "la chèvre", "ipa": "la ʃɛvʁ", "zh": "山羊", "pic": "🐐", "g": "f", "hl": "vr", "a": null}]}]}, {"id": "clusters-l", "nav": "双辅音 + l", "title": "八、双辅音 + l（pl、bl、cl、gl、fl、vl）", "type": "rules", "rules": [{"spell": "位置对比 · 第一列", "sound": "辅音 + /l/", "explain": "发 pl、cl 时，让第一个辅音立刻接上 /l/，中间不插元音。对比 plane /plan/ 和 palme /palm/，听 /l/ 在 /a/ 的哪一边。", "items": [{"w": "plane", "ipa": "plan", "zh": "滑翔；掠过（planer 的变位）", "pic": "🪂", "g": "v", "hl": "l", "a": null, "info": "planer 滑翔，第一组动词"}, {"w": "palme", "ipa": "palm", "zh": "棕榈叶；脚蹼", "pic": "🌴", "g": "f", "hl": "l", "a": null, "info": "une palme"}, {"w": "récolte", "ipa": "ʁe.kɔlt", "zh": "收成；收割", "pic": "🌾", "g": "f", "hl": "l", "a": null, "info": "une récolte"}, {"w": "clos", "ipa": "klo", "zh": "关闭的；封闭的", "pic": "🔒", "hl": "l", "a": null, "info": "形容词，阴性 close"}], "tip": "pl 一口气发出，不读成 pə-l。"}, {"spell": "位置对比 · 第二列", "sound": "辅音 + /l/", "explain": "", "items": [{"w": "bolide", "ipa": "bɔ.lid", "zh": "飞驰的车辆；火流星", "pic": "🏎️", "g": "m", "hl": "l", "a": null, "info": "un bolide"}, {"w": "blotti", "ipa": "blɔ.ti", "zh": "蜷缩着的；依偎着的", "pic": "🛋️", "hl": "l", "a": null, "info": "形容词，阴性 blottie"}, {"w": "pulpe", "ipa": "pylp", "zh": "果肉；浆", "pic": "🍊", "g": "f", "hl": "l", "a": null, "info": "la pulpe"}, {"w": "plumage", "ipa": "ply.maʒ", "zh": "鸟类的羽毛", "pic": "🦚", "g": "m", "hl": "l", "a": null, "info": "le plumage"}]}, {"spell": "位置对比 · 第三列", "sound": "辅音 + /l/", "explain": "", "items": [{"w": "pilote", "ipa": "pi.lɔt", "zh": "飞行员；驾驶员", "pic": "🧑‍✈️", "g": "mf", "hl": "l", "a": null, "info": "un / une pilote"}, {"w": "pliage", "ipa": "pli.jaʒ", "zh": "折叠", "pic": "📄", "g": "m", "hl": "l", "a": null, "info": "le pliage"}, {"w": "pâlir", "ipa": "pa.liʁ ～ pɑ.liʁ", "zh": "变苍白；褪色", "pic": "😶", "g": "v", "hl": "l", "a": null, "info": "第二组动词：je pâlis"}, {"w": "plastique", "ipa": "plas.tik", "zh": "塑料", "pic": "🧴", "g": "m", "hl": "l", "a": null, "info": "le plastique"}]}, {"spell": "在词中练两个辅音", "sound": "辅音 + /l/", "explain": "pluie /plɥi/ 中，在 /pl/ 后马上接 /ɥi/。flûte /flyt/ 则接 /y/。", "items": [{"w": "un plat", "ipa": "œ̃ pla", "zh": "一道菜；一个盘子", "pic": "🍽️", "g": "m", "hl": "pl", "a": null}, {"w": "la fable", "ipa": "la fabl", "zh": "寓言", "pic": "🦊", "g": "f", "hl": "bl", "a": null}, {"w": "la clé", "ipa": "la kle", "zh": "钥匙", "pic": "🔑", "g": "f", "hl": "cl", "a": null}, {"w": "la pluie", "ipa": "la plɥi", "zh": "雨", "pic": "🌧️", "g": "f", "hl": "pl", "a": null}, {"w": "la plume", "ipa": "la plym", "zh": "羽毛；笔尖", "pic": "🪶", "g": "f", "hl": "pl", "a": null}, {"w": "une flûte", "ipa": "yn flyt", "zh": "一支长笛", "pic": "🪈", "g": "f", "hl": "fl", "a": null}, {"w": "le sable", "ipa": "lə sabl", "zh": "沙子", "pic": "🏖️", "g": "m", "hl": "bl", "a": null}, {"w": "le placard", "ipa": "lə pla.kaʁ", "zh": "壁橱", "pic": "🗄️", "g": "m", "hl": "pl", "a": null}, {"w": "ma table", "ipa": "ma tabl", "zh": "我的桌子", "pic": "🪑", "g": "f", "hl": "bl", "a": null}, {"w": "le plot", "ipa": "lə plo", "zh": "路障墩；标识桩", "pic": "🚧", "g": "m", "hl": "pl", "a": null}, {"w": "une flamme", "ipa": "yn flam", "zh": "火焰", "pic": "🔥", "g": "f", "hl": "fl", "a": null}, {"w": "le globe", "ipa": "lə ɡlɔb", "zh": "球体；地球仪", "pic": "🌍", "g": "m", "hl": "gl", "a": null}, {"w": "du réglisse", "ipa": "dy ʁe.ɡlis", "zh": "一些甘草糖（作糖果名时也可用阳性）", "pic": "🍬", "g": "m", "hl": "gl", "a": null, "info": "du = 部分冠词"}, {"w": "un cartable", "ipa": "œ̃ kaʁ.tabl", "zh": "一个书包", "pic": "🎒", "g": "m", "hl": "bl", "a": null}]}]}, {"id": "saluer", "nav": "问候", "title": "九、问候和道别（Saluer · Dire au revoir）", "type": "lines", "desc": "熟人之间可用 Salut 和 Ça va ?。和初次见面的人，可以用 Bonjour, comment allez-vous ?。Bon matin 在魁北克的随意口语中可以听到。 点“全部播放”从头听，勾选“遮中文”自己说意思。", "blocks": [{"title": "见面怎么说", "pic": "👋", "lines": [{"fr": "Allô !", "ipa": "a.lo", "zh": "喂！在魁北克也可当作「你好」"}, {"fr": "Salut !", "ipa": "sa.ly", "zh": "你好；再见（非正式）"}, {"fr": "Bon matin !", "ipa": "bɔ̃ ma.tɛ̃", "zh": "早上好（魁北克口语）"}, {"fr": "Bonjour !", "ipa": "bɔ̃.ʒuʁ", "zh": "您好；你好"}, {"fr": "Bonsoir !", "ipa": "bɔ̃.swaʁ", "zh": "晚上好"}, {"fr": "Bonne nuit !", "ipa": "bɔn nɥi", "zh": "晚安"}]}, {"title": "道别怎么说", "pic": "👋", "lines": [{"fr": "À bientôt !", "ipa": "a bjɛ̃.to", "zh": "回头见"}, {"fr": "Au revoir !", "ipa": "o ʁə.vwaʁ", "zh": "再见"}, {"fr": "À demain !", "ipa": "a də.mɛ̃", "zh": "明天见"}, {"fr": "Bonne soirée !", "ipa": "bɔn swa.ʁe", "zh": "祝你晚上愉快"}]}]}, {"id": "aller", "nav": "aller", "title": "十、动词 aller 的现在时", "type": "verbs", "desc": "第三课用 aller 问近况：Comment allez-vous ? / Ça va ?。aller 是不规则动词，要整张背下来。", "verbs": [{"inf": "aller", "ipa": "a.le", "zh": "去；（身体、近况）过得", "group": "第三组（不规则）", "forms": [["je vais", "ʒə vɛ", null], ["tu vas", "ty va", null], ["il / elle / on va", "il va", null], ["nous allons", "nu.za.lɔ̃", null], ["vous allez", "vu.za.le", null], ["ils / elles vont", "il vɔ̃", null]], "note": "nous allons、vous allez 要连诵 /z/；vont 的 t 不发音。", "ex": [["Comment allez-vous ?", "您好吗？", null], ["Je vais très bien, merci.", "我很好，谢谢。", null], ["Tu vas bien ?", "你好吗？", null], ["Ils vont à la gare.", "他们去火车站。", null]]}]}, {"id": "dialogues", "nav": "对话", "title": "十一、课件里的四段问候对话", "type": "lines", "desc": "先整段听，再遮住中文跟读。très bien 的 /tʁ/ 很短，不要读成“特热”。", "blocks": [{"title": "对话 D1", "pic": "💬", "note": "你好，你好吗？——挺好的，你呢？——我也挺好。", "lines": [{"fr": "Salut, tu vas bien ?", "ipa": "sa.ly ty va bjɛ̃", "zh": "你好，你好吗？", "who": "A"}, {"fr": "Ça va. Et toi ?", "ipa": "sa va e twa", "zh": "挺好的，你呢？", "who": "B"}, {"fr": "Ça va bien.", "ipa": "sa va bjɛ̃", "zh": "我也挺好。", "who": "A"}]}, {"title": "对话 D2", "pic": "💬", "note": "你好，马克。你好吗？——挺好，挺好。你呢？——我很好。", "lines": [{"fr": "Bonjour, Marc. Tu vas bien ?", "ipa": "bɔ̃.ʒuʁ maʁk ty va bjɛ̃", "zh": "你好，马克。你好吗？", "who": "A"}, {"fr": "Ça va, ça va. Et toi ?", "ipa": "sa va sa va e twa", "zh": "挺好，挺好。你呢？", "who": "B"}, {"fr": "Je vais très bien.", "ipa": "ʒə vɛ tʁɛ bjɛ̃", "zh": "我很好。", "who": "A"}]}, {"title": "对话 D3", "pic": "💬", "note": "您好，您好吗？——我很好，谢谢。您呢？——我也很好。", "lines": [{"fr": "Bonjour, comment allez-vous ?", "ipa": "bɔ̃.ʒuʁ kɔ.mɑ̃.ta.le vu", "zh": "您好，您好吗？", "who": "A"}, {"fr": "Je vais très bien. Merci. Et vous ?", "ipa": "ʒə vɛ tʁɛ bjɛ̃ mɛʁ.si e vu", "zh": "我很好，谢谢。您呢？", "who": "B"}, {"fr": "Je vais très bien.", "ipa": "ʒə vɛ tʁɛ bjɛ̃", "zh": "我也很好。", "who": "A"}]}, {"title": "对话 D4", "pic": "💬", "note": "再见。——祝你晚上愉快。——谢谢，也祝你愉快。", "lines": [{"fr": "Au revoir.", "ipa": "o ʁə.vwaʁ", "zh": "再见。", "who": "A"}, {"fr": "Bonne soirée.", "ipa": "bɔn swa.ʁe", "zh": "祝你晚上愉快。", "who": "B"}, {"fr": "Merci, vous aussi.", "ipa": "mɛʁ.si vu.zo.si", "zh": "谢谢，也祝你愉快。", "who": "A"}]}]}, {"id": "ecoute", "nav": "听辨", "title": "十二、听辨练习（随练随看答案）", "type": "drill", "items": [{"q": "听录音，这个 g 读什么？", "say": "génial", "opts": ["/ɡ/", "/ʒ/"], "ans": 1, "why": "g 在 e 前读 /ʒ/：génial /ʒe.njal/。", "a": null}, {"q": "听录音，这个 g 读什么？", "say": "la gare", "opts": ["/ɡ/", "/ʒ/"], "ans": 0, "why": "g 在 a 前读 /ɡ/：gare /ɡaʁ/。", "a": null}, {"q": "听录音，选出听到的词：", "say": "la chaise", "opts": ["chaise /ʃɛz/", "chasse /ʃas/"], "ans": 0, "why": "元音之间的单 s 读 /z/。", "a": null}, {"q": "听录音，选出听到的词：", "say": "trop", "opts": ["trop", "tort"], "ans": 0, "why": "trop /tʁo/：t 后面紧跟 r；tort /tɔʁ/ 是元音在前。", "a": null}, {"q": "听录音，选出听到的词：", "say": "crabe", "opts": ["crabe", "carte"], "ans": 0, "why": "crabe /kʁab/：r 在元音前；carte /kaʁt/：r 在元音后。", "a": null}, {"q": "听录音，选出听到的词：", "say": "la plume", "opts": ["plume", "pulpe"], "ans": 0, "why": "plume /plym/：l 紧跟 p；pulpe /pylp/。", "a": null}, {"q": "听录音，ti 读什么？", "say": "la patience", "opts": ["/ti/", "/sj/", "/tj/"], "ans": 1, "why": "patience /pa.sjɑ̃s/：ti 读 /sj/。", "a": null}, {"q": "听录音，ti 读什么？", "say": "question", "opts": ["/ti/", "/sj/", "/tj/"], "ans": 2, "why": "question 是例外：/kɛs.tjɔ̃/。", "a": null}, {"q": "听录音，这是哪个动词形式？", "say": "vous allez", "opts": ["vous allez", "vous avez"], "ans": 0, "why": "allez /a.le/，连诵 /vu.za.le/。", "a": null}, {"q": "听录音，这句话是什么意思？", "say": "Bonne soirée !", "opts": ["晚安", "祝你晚上愉快", "晚上好"], "ans": 1, "why": "Bonne soirée 是道别时说的“晚上愉快”。Bonsoir 是见面时的“晚上好”。", "a": null}]}, {"id": "cartes", "nav": "翻卡", "title": "十三、翻卡复习", "type": "flash"}, {"id": "test", "nav": "测试", "title": "十四、掌握度测试", "type": "quiz", "desc": "20 题，交卷后看分数、各类别正确率和解析。最好成绩会记在这台设备上。"}, {"id": "cles", "nav": "答案", "title": "全部答案", "type": "key"}, {"id": "enregistrer", "nav": "录音", "title": "录音对比", "type": "rec", "items": [{"t": "/k/ /ɡ/ /ʒ/：un coq · la guitare · le pyjama · génial", "say": "un coq, la guitare, le pyjama, génial", "a": null}, {"t": "/z/ 和 /sj/：la chaise · la valise · la direction · la patience", "say": "la chaise, la valise, la direction, la patience", "a": null}, {"t": "法语 r：la rue · le rire · réussir · une voiture", "say": "la rue, le rire, réussir, une voiture", "a": null}, {"t": "双辅音：trop · crabe · la pluie · la clé · le globe", "say": "trop, crabe, la pluie, la clé, le globe", "a": null}, {"t": "对话：Bonjour, comment allez-vous ? Je vais très bien, merci. Et vous ?", "say": "Bonjour, comment allez-vous ? Je vais très bien, merci. Et vous ?", "a": null}], "checks": ["/ɡ/ /ʒ/ /z/ 喉咙在振动", "g 在 e、i 前读 /ʒ/，gu 保持 /ɡ/", "元音之间的 s 读 /z/", "-tion 读 /sjɔ̃/", "r 从喉咙后部出来，不卷舌", "pr、pl 中间不加元音", "vous allez 连诵 /z/"]}], "flash": [{"w": "la caméra", "ipa": "la ka.me.ʁa", "zh": "摄像机", "pic": "📷", "g": "f", "hl": "c", "a": null}, {"w": "le pic", "ipa": "lə pik", "zh": "尖峰；镐", "pic": "🐦", "g": "m", "hl": "c", "a": null, "info": "啄木鸟；山峰"}, {"w": "un cahier", "ipa": "œ̃ ka.je", "zh": "笔记本", "pic": "📓", "g": "m", "hl": "c", "a": null}, {"w": "la virgule", "ipa": "la viʁ.ɡyl", "zh": "逗号", "pic": "✏️", "g": "f", "hl": "g", "a": null}, {"w": "le regard", "ipa": "lə ʁə.ɡaʁ", "zh": "目光；眼神", "pic": "👀", "g": "m", "hl": "g", "a": null}, {"w": "ma gomme", "ipa": "ma ɡɔm", "zh": "我的橡皮擦", "pic": "🧽", "g": "f", "hl": "g", "a": null}, {"w": "ma bague", "ipa": "ma baɡ", "zh": "我的戒指", "pic": "💍", "g": "f", "hl": "gu", "a": null}, {"w": "les légumes", "ipa": "le le.ɡym", "zh": "蔬菜（复数）", "pic": "🥦", "g": "m", "hl": "gu", "a": null, "info": "les = 复数定冠词"}, {"w": "le judo", "ipa": "lə ʒy.do", "zh": "柔道", "pic": "🥋", "g": "m", "hl": "j", "a": null}, {"w": "le pyjama", "ipa": "lə pi.ʒa.ma", "zh": "睡衣", "pic": "🛌", "g": "m", "hl": "j", "a": null}, {"w": "un pyjama", "ipa": "œ̃ pi.ʒa.ma", "zh": "一套睡衣", "pic": "🛌", "g": "m", "hl": "j", "a": null}, {"w": "la gare", "ipa": "la ɡaʁ", "zh": "火车站", "pic": "🚉", "g": "f", "hl": "g", "a": null}, {"w": "la guirlande", "ipa": "la ɡiʁ.lɑ̃d", "zh": "装饰彩带；花环", "pic": "🎄", "g": "f", "hl": "gu", "a": null}, {"w": "un garage", "ipa": "œ̃ ɡa.ʁaʒ", "zh": "一个车库", "pic": "🚗", "g": "m", "hl": "g", "a": null}, {"w": "le zoo", "ipa": "lə zo ～ lə zo.o", "zh": "动物园", "pic": "🦁", "g": "m", "hl": "z", "a": null}, {"w": "la punaise", "ipa": "la py.nɛz", "zh": "图钉；臭虫", "pic": "📌", "g": "f", "hl": "s", "a": null}, {"w": "une usine", "ipa": "y.ny.zin", "zh": "一家工厂", "pic": "🏭", "g": "f", "hl": "s", "a": null}, {"w": "l’ardoise", "ipa": "laʁ.dwaz", "zh": "石板；小黑板", "pic": "🪨", "g": "f", "hl": "s", "a": null}, {"w": "un zèbre", "ipa": "œ̃ zɛbʁ", "zh": "一匹斑马", "pic": "🦓", "g": "m", "hl": "z", "a": null}, {"w": "la direction", "ipa": "la di.ʁɛk.sjɔ̃", "zh": "方向；管理部门", "pic": "🧭", "g": "f", "hl": "ti", "a": null}, {"w": "l’essentiel", "ipa": "le.sɑ̃.sjɛl", "zh": "最重要的部分", "pic": "⭐", "g": "m", "hl": "ti", "a": null}, {"w": "ma collection", "ipa": "ma kɔ.lɛk.sjɔ̃", "zh": "我的收藏", "pic": "🗂️", "g": "f", "hl": "ti", "a": null}, {"w": "ton dictionnaire", "ipa": "tɔ̃ dik.sjɔ.nɛʁ", "zh": "你的词典", "pic": "📖", "g": "m", "hl": "ti", "a": null, "info": "ton = 你的（阳性）"}, {"w": "l’acrobatie", "ipa": "la.kʁɔ.ba.si", "zh": "杂技；高难度技巧", "pic": "🤸", "g": "f", "hl": "ti", "a": null}, {"w": "tétine", "ipa": "te.tin", "zh": "奶嘴（此处 ti 读 /ti/）", "pic": "🍼", "g": "f", "hl": "ti", "a": null, "info": "une tétine"}, {"w": "le rat", "ipa": "lə ʁa", "zh": "老鼠", "pic": "🐀", "g": "m", "hl": "r", "a": null}, {"w": "la rue", "ipa": "la ʁy", "zh": "街道", "pic": "🛣️", "g": "f", "hl": "r", "a": null}, {"w": "carte", "ipa": "kaʁt", "zh": "卡片；地图", "pic": "🗺️", "g": "f", "hl": "r", "a": null, "info": "une carte"}, {"w": "bordure", "ipa": "bɔʁ.dyʁ", "zh": "边缘；镶边", "pic": "🖼️", "g": "f", "hl": "r", "a": null, "info": "une bordure"}, {"w": "virgule", "ipa": "viʁ.ɡyl", "zh": "逗号", "pic": "✏️", "g": "f", "hl": "r", "a": null, "info": "une virgule"}, {"w": "corde", "ipa": "kɔʁd", "zh": "绳子", "pic": "🪢", "g": "f", "hl": "r", "a": null, "info": "une corde"}, {"w": "l’écriture", "ipa": "le.kʁi.tyʁ", "zh": "书写；笔迹", "pic": "✍️", "g": "f", "hl": "cr", "a": null}, {"w": "le cadre", "ipa": "lə kadʁ", "zh": "框架；相框", "pic": "🖼️", "g": "m", "hl": "dr", "a": null}, {"w": "la chèvre", "ipa": "la ʃɛvʁ", "zh": "山羊", "pic": "🐐", "g": "f", "hl": "vr", "a": null}, {"w": "bolide", "ipa": "bɔ.lid", "zh": "飞驰的车辆；火流星", "pic": "🏎️", "g": "m", "hl": "l", "a": null, "info": "un bolide"}, {"w": "pilote", "ipa": "pi.lɔt", "zh": "飞行员；驾驶员", "pic": "🧑‍✈️", "g": "mf", "hl": "l", "a": null, "info": "un / une pilote"}, {"w": "un plat", "ipa": "œ̃ pla", "zh": "一道菜；一个盘子", "pic": "🍽️", "g": "m", "hl": "pl", "a": null}, {"w": "la pluie", "ipa": "la plɥi", "zh": "雨", "pic": "🌧️", "g": "f", "hl": "pl", "a": null}, {"w": "le sable", "ipa": "lə sabl", "zh": "沙子", "pic": "🏖️", "g": "m", "hl": "bl", "a": null}, {"w": "le plot", "ipa": "lə plo", "zh": "路障墩；标识桩", "pic": "🚧", "g": "m", "hl": "pl", "a": null}, {"w": "du réglisse", "ipa": "dy ʁe.ɡlis", "zh": "一些甘草糖（作糖果名时也可用阳性）", "pic": "🍬", "g": "m", "hl": "gl", "a": null, "info": "du = 部分冠词"}], "quiz": [{"type": "mc", "cat": "拼写规则", "q": "caméra 的 c 读什么？", "opts": ["/s/", "/k/", "/ɡ/"], "ans": 1, "why": "c 在 a 前读 /k/。"}, {"type": "mc", "cat": "拼写规则", "q": "guitare 的 gu 读什么？", "opts": ["/ɡ/", "/ʒ/", "/k/"], "ans": 0, "why": "gu 在 i 前保持硬音 /ɡ/，u 不发音。"}, {"type": "mc", "cat": "拼写规则", "q": "génial 的 g 读什么？", "opts": ["/ɡ/", "/ʃ/", "/ʒ/"], "ans": 2, "why": "g 在 e 前读 /ʒ/。"}, {"type": "mc", "cat": "拼写规则", "q": "chaise 的 s 读什么？", "opts": ["/s/", "/z/", "/ʃ/"], "ans": 1, "why": "两个元音字母之间的单 s 读 /z/。"}, {"type": "mc", "cat": "拼写规则", "q": "direction 的 ti 读什么？", "opts": ["/ti/", "/tj/", "/sj/"], "ans": 2, "why": "-tion 读 /sjɔ̃/。"}, {"type": "mc", "cat": "拼写规则", "q": "question 的 ti 读什么？", "opts": ["/tj/", "/sj/", "/ti/"], "ans": 0, "why": "question 是例外，读 /kɛs.tjɔ̃/。"}, {"type": "mc", "cat": "拼写规则", "q": "trop 的 tr 怎么读？", "opts": ["/tʁ/", "/tɔʁ/", "/t/"], "ans": 0, "why": "t 和 r 紧挨着发，中间不加元音：/tʁo/。"}, {"type": "mc", "cat": "拼写规则", "q": "plume 的 pl 怎么读？", "opts": ["/pəl/", "/pl/", "/lp/"], "ans": 1, "why": "p 立刻接 l：/plym/。"}, {"type": "mc", "cat": "拼写规则", "q": "garage 里两个 g 分别读什么？", "opts": ["/ɡ/ 和 /ɡ/", "/ʒ/ 和 /ʒ/", "/ɡ/ 和 /ʒ/"], "ans": 2, "why": "ga → /ɡ/，ge → /ʒ/：/ɡa.ʁaʒ/。"}, {"type": "mc", "cat": "拼写规则", "q": "nageoire 里 ge 后面的 e 有什么作用？", "opts": ["读 /ə/", "让 g 保持 /ʒ/", "让 g 读 /ɡ/"], "ans": 1, "why": "g 后面接 o 本该读 /ɡ/，加 e 让它保持 /ʒ/。"}, {"type": "mc", "cat": "听辨", "q": "听录音，选出听到的词。", "opts": ["le jus", "le zoo", "le judo"], "ans": 0, "why": "jus /ʒy/。", "say": "le jus", "a": null}, {"type": "mc", "cat": "听辨", "q": "听录音，选出听到的词。", "opts": ["la vague", "la bague", "la gare"], "ans": 1, "why": "bague /baɡ/。", "say": "la bague", "a": null}, {"type": "mc", "cat": "听辨", "q": "听录音，选出听到的词。", "opts": ["carte", "crabe", "corde"], "ans": 2, "why": "corde /kɔʁd/。", "say": "corde", "a": null}, {"type": "mc", "cat": "听辨", "q": "听录音，选出听到的词。", "opts": ["la plume", "la pluie", "le plot"], "ans": 1, "why": "pluie /plɥi/。", "say": "la pluie", "a": null}, {"type": "mc", "cat": "阴阳性", "q": "“椅子” chaise 是什么性？", "opts": ["阳性 le", "阴性 la"], "ans": 1, "why": "la chaise。"}, {"type": "mc", "cat": "阴阳性", "q": "“书包” cartable 是什么性？", "opts": ["阳性 un", "阴性 une"], "ans": 0, "why": "un cartable。"}, {"type": "mc", "cat": "阴阳性", "q": "“钥匙” clé 是什么性？", "opts": ["阳性 le", "阴性 la"], "ans": 1, "why": "la clé。"}, {"type": "mc", "cat": "动词 aller", "q": "nous ___ (aller)", "opts": ["allons", "vont", "allez"], "ans": 0, "why": "nous allons /nu.za.lɔ̃/。"}, {"type": "text", "cat": "动词 aller", "q": "写出 aller 的变位：ils ___", "accept": ["vont"], "why": "ils vont /il vɔ̃/，t 不发音。", "ph": "填一个词"}, {"type": "mc", "cat": "问候", "q": "初次见面礼貌问候对方近况，选哪句？", "opts": ["Salut, ça va ?", "Bonjour, comment allez-vous ?", "Bonne nuit !"], "ans": 1, "why": "对不熟的人用 vous：Comment allez-vous ?"}], "footer": "课件重制版（2026 年 12 月）。内容来自旧版课件页面，按新课件规则重做：每个词有音标、中文意思，名词标阴阳性，动词给变位，带图片、练习、计分测试、答案和录音对比。声音是你设备上的法语 AI 声音（Chrome 或 Safari 效果最好；Mac 可在“系统设置 → 辅助功能 → 朗读内容 → 系统声音”下载法语增强版声音）。音标为宽式标音，参考 Wiktionnaire 和 CNRTL。"}</script>
+<script type="application/json" id="audio">{}</script>
+<script>
+(function(){
+const L=JSON.parse(document.getElementById('lesson').textContent);
+const AUD=JSON.parse(document.getElementById('audio').textContent);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const app=$('#app');
+// ---------- audio ----------
+let speed=1,cur=null,voices=[],chosen=null;
+$('#speed').onchange=e=>speed=+e.target.value;
+const pref=/(Google français|Amélie|Amelie|Thomas|Audrey|Aurélie|Marie|Denise|Henri|Vivienne|Eloise|Natural|Neural|Premium|Enhanced)/i;
+function loadVoices(){
+  if(!window.speechSynthesis)return;
+  voices=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));
+  voices.sort((a,b)=>score(b)-score(a));
+  const sel=$('#voice');const keep=sel.value;
+  sel.innerHTML='<option value="">自动选最好的法语声音</option>'+voices.map((v,i)=>`<option value="${i}">${esc(v.name)} (${esc(v.lang)})</option>`).join('');
+  sel.value=keep;
+}
+function score(v){let s=0;if(/fr-FR/i.test(v.lang))s+=4;else if(/fr-CA/i.test(v.lang))s+=2;if(pref.test(v.name))s+=6;if(/Natural|Neural|Premium|Enhanced/i.test(v.name))s+=3;if(!v.localService)s+=1;return s}
+if(window.speechSynthesis){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+$('#voice').onchange=e=>{chosen=e.target.value===''?null:voices[+e.target.value]};
+function stop(){if(cur){cur.pause();cur=null}if(window.speechSynthesis)speechSynthesis.cancel();document.querySelectorAll('.play.on').forEach(b=>b.classList.remove('on'))}
+function say(text,btn){
+  stop();if(!window.speechSynthesis){alert('这个浏览器不支持 AI 朗读，请换 Chrome 或 Safari。');return}
+  const u=new SpeechSynthesisUtterance(text);u.lang='fr-FR';u.rate=0.9*speed;
+  const v=chosen||voices[0];if(v){u.voice=v;u.lang=v.lang}
+  if(btn){btn.classList.add('on');u.onend=u.onerror=()=>btn.classList.remove('on')}
+  speechSynthesis.speak(u);
+}
+function play(key,text,btn){
+  if(key&&AUD[key]){stop();const a=new Audio(AUD[key]);a.playbackRate=speed;try{a.preservesPitch=true}catch(e){}
+    cur=a;if(btn){btn.classList.add('on');a.onended=a.onpause=()=>btn.classList.remove('on')}
+    a.play().catch(()=>{});return}
+  say(text,btn);
+}
+window.__play=play;
+function sayP(text,btn){return new Promise(r=>{if(!window.speechSynthesis){r();return}const u=new SpeechSynthesisUtterance(text);u.lang='fr-FR';u.rate=0.9*speed;const v=chosen||voices[0];if(v){u.voice=v;u.lang=v.lang}if(btn)btn.classList.add('on');u.onend=u.onerror=()=>{if(btn)btn.classList.remove('on');r()};speechSynthesis.speak(u)})}
+let runAll=0;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(!b)return;e.stopPropagation();play(b.dataset.a||'',b.dataset.say,b)});
+function pbtn(a,text,label){const real=a&&AUD[a];return `<button class="play${real?'':' ai'}" data-a="${esc(a||'')}" data-say="${esc(text)}" title="${real?'真人录音':'AI 合成声音'}">🔊 ${label||(real?'真人':'AI')}</button>`}
+// ---------- helpers ----------
+const GN={m:['阳','m'],f:['阴','f'],mf:['阳/阴','mf'],v:['动词','v'],o:['','o']};
+function gtag(g,label){if(!g)return'';const x=GN[g]||['','o'];return `<span class="g ${x[1]}">${esc(label||x[0])}</span>`}
+function hl(w,h){if(!h)return esc(w);const i=w.toLowerCase().indexOf(h.toLowerCase());if(i<0)return esc(w);return esc(w.slice(0,i))+'<mark>'+esc(w.slice(i,i+h.length))+'</mark>'+esc(w.slice(i+h.length))}
+function card(it){
+  return `<div class="card"><span class="pic">${it.pic||'🔤'}</span>${pbtn(it.a,it.say||it.w)}
+  <div class="w">${hl(it.w,it.hl)}${gtag(it.g,it.gl)}</div>
+  <div class="ipa">/${esc(it.ipa)}/</div><div class="zh">${esc(it.zh)}</div>${it.info?`<div class="info">${esc(it.info)}</div>`:''}</div>`
+}
+const MOUTH={
+  e:{rx:30,ry:7,round:false,lab:'/e/ 嘴角拉开，开口小'},
+  E:{rx:30,ry:16,round:false,lab:'/ɛ/ 嘴角拉开，开口大'},
+  schwa:{rx:18,ry:11,round:true,lab:'/ə/ 嘴唇微圆，放松'},
+  u:{rx:10,ry:9,round:true,lab:'/u/ 双唇圆而突出'},
+  o:{rx:15,ry:14,round:true,lab:'/o/ 圆唇'},
+  oe:{rx:17,ry:12,round:true,lab:'/ø/ /œ/ 圆唇，舌头像发 é'},
+  a:{rx:26,ry:20,round:false,lab:'/a/ 张大嘴'},
+  i:{rx:32,ry:4,round:false,lab:'/i/ 嘴角拉到最开'},
+  y:{rx:9,ry:7,round:true,lab:'/y/ 嘴像吹口哨，舌像 i'},
+  nas:{rx:22,ry:15,round:false,lab:'鼻元音：软腭放下，气流同时走鼻腔'},
+  wa:{rx:24,ry:18,round:false,lab:'/wa/ 从圆唇 /u/ 滑到张大 /a/'}
+};
+function mouth(k,label){const m=MOUTH[k]||MOUTH.e;const lipC=m.round?'#d6456b':'#e0607e';
+  return `<div class="mouth" data-m="${k}" title="点一下看口型动作"><svg viewBox="0 0 120 90"><ellipse cx="60" cy="45" rx="50" ry="38" fill="#ffe3cf"/>
+  <ellipse class="lip" cx="60" cy="45" rx="${m.rx+8}" ry="${m.ry+7}" fill="${lipC}"/>
+  <g class="inner"><ellipse cx="60" cy="45" rx="${m.rx}" ry="${m.ry}" fill="#5a1a2a"/>${m.ry>8?`<rect x="${60-m.rx*0.6}" y="${45-m.ry}" width="${m.rx*1.2}" height="4" rx="2" fill="#fff"/>`:''}</g>
+  ${k==='nas'?'<path d="M60 4 q8 10 0 18 M52 6 q-6 8 0 16" stroke="#7aa" stroke-width="2" fill="none"><animate attributeName="opacity" values="0;1;0" dur="1.5s" repeatCount="indefinite"/></path>':''}
+  </svg>${esc(label||m.lab)}</div>`}
+document.addEventListener('click',e=>{const m=e.target.closest('.mouth');if(!m)return;m.classList.remove('anim');void m.offsetWidth;m.classList.add('anim')});
+// ---------- render sections ----------
+const nav=[];let html=`<h1>${esc(L.title)}</h1><p class="lead">${esc(L.subtitle)}</p>
+<div class="hero"><div class="big">${L.hero||'🇫🇷'}</div><div>${L.intro}</div></div>
+<div class="steps">${(L.howto||[]).map((s,i)=>`<div><b>${i+1}. ${esc(s[0])}</b>${esc(s[1])}</div>`).join('')}</div>
+<div class="legend"><span>${gtag('m')} 阳性名词 (n.m.)</span><span>${gtag('f')} 阴性名词 (n.f.)</span><span>${gtag('v')} 动词</span>${Object.keys(AUD).length?'<span><button class="play">🔊 真人</button> 真人录音</span>':''}<span><button class="play ai">🔊 AI</button> AI 法语声音（用你设备上最好的法语声音，可在右上角换）</span></div>`;
+for(const s of L.sections){
+  nav.push([s.id,s.nav]);
+  html+=`<h2 id="${s.id}">${esc(s.title)}</h2>${s.desc?`<p>${s.desc}</p>`:''}`;
+  if(s.type==='rules'){
+    for(const r of s.rules){
+      html+=`<div class="rule"><div class="head"><span class="spell">${esc(r.spell)}</span><span class="arrow">→</span><span class="snd">${esc(r.sound)}</span>${r.full?pbtn(r.full,'',' 整行原声'):''}</div>
+      ${r.mouth?`<div class="mouthbox">${r.mouth.map(k=>mouth(k)).join('')}</div>`:''}
+      <p>${r.explain}</p>${r.tip?`<div class="tip">${esc(r.tip)}</div>`:''}
+      <div class="grid">${r.items.map(card).join('')}</div>${r.note?`<p class="note">${r.note}</p>`:''}</div>`
+    }
+  } else if(s.type==='cards'){
+    if(s.svg)html+=`<div class="svgwrap">${s.svg}</div>`;
+    html+=`<div class="grid">${s.items.map(card).join('')}</div>`;
+    if(s.after)html+=s.after;
+  } else if(s.type==='verbs'){
+    html+=`<div class="verbs">${s.verbs.map(v=>`<div class="verb"><h4>${esc(v.inf)} ${gtag('v')} ${pbtn(v.a,v.inf)}</h4>
+      <div class="note"><span class="ipa" style="font-family:serif;color:var(--accent)">/${esc(v.ipa)}/</span> · ${esc(v.zh)}${v.group?' · '+esc(v.group):''}</div>
+      <table class="conj"><tr><th>变位（现在时）</th><th>音标</th><th></th></tr>${v.forms.map(f=>`<tr><td>${esc(f[0])}</td><td class="ipa">/${esc(f[1])}/</td><td>${pbtn(f[2],f[0],' ')}</td></tr>`).join('')}</table>
+      ${v.note?`<div class="note">${esc(v.note)}</div>`:''}${v.ex?`<div style="margin-top:6px">例：${esc(v.ex[0])} ${pbtn(v.ex[2]||'',v.ex[0],' ')}<br><span class="note">${esc(v.ex[1])}</span></div>`:''}</div>`).join('')}</div>`
+  } else if(s.type==='lines'){
+    html+=`<div class="lines" data-sec="${s.id}"><p><button class="btn sec allplay" data-sec="${s.id}">▶ 全部播放</button> <button class="btn sec" onclick="speechSynthesis.cancel()">■ 停止</button> <label class="note"><input type="checkbox" class="hidezh"> 遮中文</label> <label class="note"><input type="checkbox" class="hideipa"> 遮音标</label></p>${(s.blocks||[{lines:s.lines}]).map(b=>`${b.title?`<h3>${esc(b.title)}</h3>`:''}${b.pic?`<div style="font-size:40px">${b.pic}</div>`:''}${b.note?`<p class="note">${b.note}</p>`:''}${b.lines.map(l=>`<div class="line">${pbtn(l.a,l.say||l.fr,' ')}<div>${l.who?`<span class="who">${esc(l.who)}</span>`:''}<span class="fr" lang="fr">${esc(l.fr)}</span><div class="ipa">/${esc(l.ipa)}/</div><div class="zh">${esc(l.zh)}</div>${l.info?`<div class="note">${esc(l.info)}</div>`:''}</div></div>`).join('')}`).join('')}</div>`;
+  } else if(s.type==='html'){
+    html+=s.html;
+  } else if(s.type==='drill'){
+    html+=`<div id="drill-${s.id}"></div>`;
+  } else if(s.type==='flash'){
+    html+=`<div class="drill" style="text-align:center"><div class="flash" id="flash"><div class="in"><div class="face front"></div><div class="face back"></div></div></div>
+    <div class="note">点卡片翻面。先看法语读出来，再翻面核对音标和意思。</div>
+    <button class="btn sec" id="fprev">← 上一张</button> <button class="btn sec" id="fplay">🔊 听</button> <button class="btn" id="fnext">下一张 →</button> <span id="fcount" class="note"></span></div>`;
+  } else if(s.type==='quiz'){
+    html+=`<div id="quiz"></div>`;
+  } else if(s.type==='key'){
+    html+=`<div id="key"></div>`;
+  } else if(s.type==='rec'){
+    html+=`<div class="rec"><p>选一组，先听示范，再录自己读的，然后交替播放比较。录音只留在这个页面，不会上传。</p>
+    <select id="recsel" style="font:inherit;padding:4px;border-radius:8px;max-width:100%">${s.items.map((x,i)=>`<option value="${i}">${esc(x.t)}</option>`).join('')}</select>
+    <p><button class="btn sec" id="recmodel">🔊 听示范</button> <button class="btn" id="recgo">⏺ 开始录音</button> <button class="btn sec" id="recplay" disabled>▶ 听我的录音</button> <a id="recdl" class="note" style="display:none">⬇ 下载录音</a></p>
+    <p class="note">自查清单：${(s.checks||[]).map(esc).join('；')}</p></div>`;
+  }
+}
+app.innerHTML=html;
+document.addEventListener('click',async e=>{const b=e.target.closest('.allplay');if(!b)return;const box=b.closest('.lines');const my=++runAll;speechSynthesis.cancel();
+  for(const x of box.querySelectorAll('.line .play')){if(my!==runAll)break;x.closest('.line').classList.add('cur');await sayP(x.dataset.say,x);x.closest('.line').classList.remove('cur');await new Promise(r=>setTimeout(r,500))}});
+document.addEventListener('change',e=>{const c=e.target;if(!c.classList)return;const box=c.closest('.lines');if(!box)return;if(c.classList.contains('hidezh'))box.classList.toggle('nozh',c.checked);if(c.classList.contains('hideipa'))box.classList.toggle('noipa',c.checked)});
+$('#nav').innerHTML=nav.map(n=>`<a href="#${n[0]}">${esc(n[1])}</a>`).join('');
+$('#foot').innerHTML=L.footer||'';
+// ---------- drills (unscored, instant feedback) ----------
+for(const s of L.sections.filter(x=>x.type==='drill')){
+  const box=document.getElementById('drill-'+s.id);
+  box.innerHTML=s.items.map((d,i)=>`<div class="drill" data-i="${i}"><b>${i+1}.</b> ${d.q} ${d.a||d.say?pbtn(d.a,d.say||'','听'):''}<div class="opts">${d.opts.map((o,j)=>`<button data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="note fb"></div></div>`).join('');
+  box.addEventListener('click',e=>{const b=e.target.closest('.opts button');if(!b)return;const dv=b.closest('.drill');const d=s.items[+dv.dataset.i];const j=+b.dataset.j;
+    dv.querySelectorAll('.opts button').forEach(x=>x.classList.remove('right','wrong'));
+    if(j===d.ans){b.classList.add('right');dv.querySelector('.fb').textContent='✅ 对！'+(d.why||'')}
+    else{b.classList.add('wrong');dv.querySelector('.fb').textContent='❌ 再听一遍试试。'}});
+}
+// ---------- flashcards ----------
+const FL=L.flash||[];let fi=0;
+function fshow(){if(!FL.length)return;const c=FL[fi];const f=$('#flash');f.classList.remove('flip');
+  f.querySelector('.front').innerHTML=`<div style="font-size:40px">${c.pic||''}</div><div class="w">${esc(c.w)}</div><div class="note">读出来，再点翻面</div>`;
+  f.querySelector('.back').innerHTML=`<div class="w" style="font-size:22px">${esc(c.w)} ${gtag(c.g,c.gl)}</div><div style="font-family:serif;color:var(--accent);font-size:20px">/${esc(c.ipa)}/</div><div>${esc(c.zh)}</div>`;
+  $('#fcount').textContent=` ${fi+1} / ${FL.length}`}
+if($('#flash')){$('#flash').onclick=()=>$('#flash').classList.toggle('flip');$('#fnext').onclick=()=>{fi=(fi+1)%FL.length;fshow()};$('#fprev').onclick=()=>{fi=(fi-1+FL.length)%FL.length;fshow()};$('#fplay').onclick=e=>play(FL[fi].a,FL[fi].say||FL[fi].w,e.target);fshow()}
+// ---------- recording ----------
+if($('#recgo')){const RS=L.sections.find(x=>x.type==='rec').items;let mr=null,chunks=[],url=null;
+  $('#recmodel').onclick=e=>{const it=RS[+$('#recsel').value];play(it.a,it.say||it.t,e.target)};
+  $('#recgo').onclick=async()=>{if(mr&&mr.state==='recording'){mr.stop();return}
+    try{const st=await navigator.mediaDevices.getUserMedia({audio:true});mr=new MediaRecorder(st);chunks=[];
+      mr.ondataavailable=e=>chunks.push(e.data);mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());const b=new Blob(chunks,{type:mr.mimeType||'audio/webm'});url&&URL.revokeObjectURL(url);url=URL.createObjectURL(b);
+        $('#recplay').disabled=false;const dl=$('#recdl');dl.href=url;dl.download='mon-enregistrement.'+((mr.mimeType||'').includes('mp4')?'m4a':'webm');dl.style.display='inline';$('#recgo').textContent='⏺ 重新录音'};
+      mr.start();$('#recgo').textContent='⏹ 停止录音'}catch(err){alert('没法使用麦克风：请在浏览器里允许麦克风。')}};
+  $('#recplay').onclick=()=>{if(url){stop();cur=new Audio(url);cur.play()}};
+}
+// ---------- quiz ----------
+const Q=L.quiz||[];const SK='fr-quiz-'+L.slug;
+function qhtml(list){return list.map(i=>{const q=Q[i];let body='';
+  if(q.type==='mc'){body=q.opts.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${esc(o)}</label>`).join('')}
+  else{body=`<input type="text" name="q${i}" placeholder="${esc(q.ph||'在这里输入')}" autocomplete="off">`}
+  return `<div class="q" data-i="${i}"><div class="qh"><span class="cat">${esc(q.cat)}</span>${i+1}. ${q.q} ${q.a||q.say?pbtn(q.a,q.say||'','听'):''}</div>${q.pic?`<div style="font-size:34px">${q.pic}</div>`:''}${q.svg||''}<div>${body}</div><div class="exp"></div></div>`}).join('')}
+function norm(s){return String(s).toLowerCase().normalize('NFC').replace(/[’']/g,'’').replace(/\s+/g,' ').replace(/[.!?。]/g,'').trim()}
+let active=Q.map((_,i)=>i);
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function renderQuiz(list){active=list;const best=JSON.parse(LS.get(SK)||'null');
+  $('#quiz').innerHTML=`<p>共 ${list.length} 题，涵盖：${[...new Set(list.map(i=>Q[i].cat))].join('、')}。做完点「交卷」看分数、答案和解析。${best?`<br><span class="note">上次最好成绩：${best.s}/${best.n}（${best.d}）</span>`:''}</p>
+  ${qhtml(list)}<p><button class="btn" id="submit">交卷</button> <button class="btn sec" id="again">全部重做</button> <button class="btn sec" id="wrongonly" style="display:none">只练错题</button></p><div class="score" id="score"></div>`;
+  $('#submit').onclick=grade;$('#again').onclick=()=>renderQuiz(Q.map((_,i)=>i));}
+function grade(){let ok=0;const cats={};const wrong=[];
+  for(const i of active){const q=Q[i];const el=document.querySelector(`.q[data-i="${i}"]`);let right=false,given='';
+    if(q.type==='mc'){const c=el.querySelector('input:checked');given=c?q.opts[+c.value]:'（没答）';right=c&&+c.value===q.ans}
+    else{given=el.querySelector('input').value;right=(q.accept||[q.ans]).some(a=>norm(a)===norm(given))}
+    el.classList.add('done');el.classList.toggle('ok',!!right);el.classList.toggle('no',!right);
+    const ansText=q.type==='mc'?q.opts[q.ans]:q.ans;
+    el.querySelector('.exp').innerHTML=`${right?'✅ 答对了。':'❌ 你的答案：'+esc(given)+'<br>✔ 正确答案：<b>'+esc(ansText)+'</b>'}<br>${q.why||''}`;
+    cats[q.cat]=cats[q.cat]||[0,0];cats[q.cat][1]++;if(right){ok++;cats[q.cat][0]++}else wrong.push(i)}
+  const pct=Math.round(ok/active.length*100);
+  const lvl=pct>=90?'🎉 掌握了！可以进入下一课。':pct>=75?'👍 基本掌握，复习错题后再测一次。':'📚 还需要练习：回到上面对应的规则再听一遍，然后只练错题。';
+  const sc=$('#score');sc.style.display='block';
+  sc.innerHTML=`<h3 style="margin:0">得分 ${ok} / ${active.length}（${pct}%）</h3><p>${lvl}</p><div class="bars">${Object.entries(cats).map(([c,v])=>`<div><span class="t">${esc(c)}</span><span class="track"><i style="width:0" data-w="${Math.round(v[0]/v[1]*100)}"></i></span><span>${v[0]}/${v[1]}</span></div>`).join('')}</div>`;
+  setTimeout(()=>sc.querySelectorAll('i').forEach(x=>x.style.width=x.dataset.w+'%'),50);
+  if(active.length===Q.length){const best=JSON.parse(LS.get(SK)||'null');if(!best||ok>best.s)LS.set(SK,JSON.stringify({s:ok,n:Q.length,d:new Date().toLocaleDateString('zh-CN')}))}
+  const w=$('#wrongonly');if(wrong.length){w.style.display='inline-block';w.onclick=()=>{renderQuiz(wrong);location.hash='';document.getElementById('quiz').scrollIntoView()}}else w.style.display='none';
+  sc.scrollIntoView({behavior:'smooth',block:'center'});
+}
+if($('#quiz'))renderQuiz(Q.map((_,i)=>i));
+// ---------- answer key ----------
+if($('#key')){let k=`<details><summary>掌握度测试 ${Q.length} 题答案与解析（先做题再看）</summary><ol class="key">${Q.map(q=>`<li>${q.q.replace(/<[^>]+>/g,'')} → <b>${esc(q.type==='mc'?q.opts[q.ans]:q.ans)}</b><br><span class="note">${(q.why||'').replace(/<[^>]+>/g,'')}</span></li>`).join('')}</ol></details>`;
+  for(const s of L.sections.filter(x=>x.type==='drill'))k+=`<details><summary>${esc(s.title)} 答案</summary><ol class="key">${s.items.map(d=>`<li>${d.q.replace(/<[^>]+>/g,'')} → <b>${esc(d.opts[d.ans])}</b> ${esc(d.why||'')}</li>`).join('')}</ol></details>`;
+  if(L.extraKey)k+=L.extraKey;
+  $('#key').innerHTML=k}
+// ---------- lesson-specific scripts ----------
+if(L.js){try{new Function('play','stop','say','AUD',L.js)(play,stop,say,AUD)}catch(e){console.error(e)}}
+})();
+</script>
+</body></html>
