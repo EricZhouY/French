@@ -220,7 +220,7 @@ for(const s of L.sections){
     html+=`<div class="verbs">${s.verbs.map(v=>`<div class="verb"><h4>${esc(v.inf)} ${gtag('v')} ${pbtn(v.a,v.inf)}</h4>
       <div class="note"><span class="ipa" style="font-family:serif;color:var(--accent)">/${esc(v.ipa)}/</span> · ${esc(v.zh)}${v.group?' · '+esc(v.group):''}</div>
       <table class="conj"><tr><th>变位（现在时）</th><th>音标</th><th></th></tr>${v.forms.map(f=>`<tr><td>${esc(f[0])}</td><td class="ipa">/${esc(f[1])}/</td><td>${pbtn(f[2],f[0],' ')}</td></tr>`).join('')}</table>
-      ${v.note?`<div class="note">${esc(v.note)}</div>`:''}${v.ex?`<div style="margin-top:6px">例：${esc(v.ex[0])} ${pbtn(v.ex[2]||'',v.ex[0],' ')}<br><span class="note">${esc(v.ex[1])}</span></div>`:''}</div>`).join('')}</div>`
+      ${v.note?`<div class="note">${esc(v.note)}</div>`:''}${v.ex?(Array.isArray(v.ex[0])?v.ex:[v.ex]).map(x=>`<div style="margin-top:6px">例：${esc(x[0])} ${pbtn(x[2]||'',x[0],' ')}<br><span class="note">${esc(x[1])}</span></div>`).join(''):''}</div>`).join('')}</div>`
   } else if(s.type==='lines'){
     html+=`<div class="lines" data-sec="${s.id}"><p><button class="btn sec allplay" data-sec="${s.id}">▶ 全部播放</button> <button class="btn sec" onclick="speechSynthesis.cancel()">■ 停止</button> <label class="note"><input type="checkbox" class="hidezh"> 遮中文</label> <label class="note"><input type="checkbox" class="hideipa"> 遮音标</label></p>${(s.blocks||[{lines:s.lines}]).map(b=>`${b.title?`<h3>${esc(b.title)}</h3>`:''}${b.pic?`<div style="font-size:40px">${b.pic}</div>`:''}${b.note?`<p class="note">${b.note}</p>`:''}${b.lines.map(l=>`<div class="line">${pbtn(l.a,l.say||l.fr,' ')}<div>${l.who?`<span class="who">${esc(l.who)}</span>`:''}<span class="fr" lang="fr">${esc(l.fr)}</span><div class="ipa">/${esc(l.ipa)}/</div><div class="zh">${esc(l.zh)}</div>${l.info?`<div class="note">${esc(l.info)}</div>`:''}</div></div>`).join('')}`).join('')}</div>`;
   } else if(s.type==='html'){
@@ -292,7 +292,7 @@ function grade(){let ok=0;const cats={};const wrong=[];
     if(q.type==='mc'){const c=el.querySelector('input:checked');given=c?q.opts[+c.value]:'（没答）';right=c&&+c.value===q.ans}
     else{given=el.querySelector('input').value;right=(q.accept||[q.ans]).some(a=>norm(a)===norm(given))}
     el.classList.add('done');el.classList.toggle('ok',!!right);el.classList.toggle('no',!right);
-    const ansText=q.type==='mc'?q.opts[q.ans]:q.ans;
+    const ansText=q.type==='mc'?q.opts[q.ans]:(q.ans!=null?q.ans:(q.accept||[''])[0]);
     el.querySelector('.exp').innerHTML=`${right?'✅ 答对了。':'❌ 你的答案：'+esc(given)+'<br>✔ 正确答案：<b>'+esc(ansText)+'</b>'}<br>${q.why||''}`;
     cats[q.cat]=cats[q.cat]||[0,0];cats[q.cat][1]++;if(right){ok++;cats[q.cat][0]++}else wrong.push(i)}
   const pct=Math.round(ok/active.length*100);
@@ -306,7 +306,7 @@ function grade(){let ok=0;const cats={};const wrong=[];
 }
 if($('#quiz'))renderQuiz(Q.map((_,i)=>i));
 // ---------- answer key ----------
-if($('#key')){let k=`<details><summary>掌握度测试 ${Q.length} 题答案与解析（先做题再看）</summary><ol class="key">${Q.map(q=>`<li>${q.q.replace(/<[^>]+>/g,'')} → <b>${esc(q.type==='mc'?q.opts[q.ans]:q.ans)}</b><br><span class="note">${(q.why||'').replace(/<[^>]+>/g,'')}</span></li>`).join('')}</ol></details>`;
+if($('#key')){let k=`<details><summary>掌握度测试 ${Q.length} 题答案与解析（先做题再看）</summary><ol class="key">${Q.map(q=>`<li>${q.q.replace(/<[^>]+>/g,'')} → <b>${esc(q.type==='mc'?q.opts[q.ans]:(q.ans!=null?q.ans:(q.accept||[''])[0]))}</b><br><span class="note">${(q.why||'').replace(/<[^>]+>/g,'')}</span></li>`).join('')}</ol></details>`;
   for(const s of L.sections.filter(x=>x.type==='drill'))k+=`<details><summary>${esc(s.title)} 答案</summary><ol class="key">${s.items.map(d=>`<li>${d.q.replace(/<[^>]+>/g,'')} → <b>${esc(d.opts[d.ans])}</b> ${esc(d.why||'')}</li>`).join('')}</ol></details>`;
   if(L.extraKey)k+=L.extraKey;
   $('#key').innerHTML=k}
