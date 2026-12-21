@@ -57,8 +57,9 @@ details.cj{font-size:14px;margin-top:4px}details.cj ol{margin:4px 0;padding-left
 .line .fr{font-size:18px;font-family:Georgia,serif}
 .who{font-weight:700;color:var(--accent2);margin-right:6px}
 .tag{font-size:12px;background:#eef3ef;border-radius:6px;padding:1px 6px;color:var(--accent)}
-.mouth{display:flex;gap:30px;justify-content:center;margin:12px 0;text-align:center}
-.lips{width:120px;height:60px;margin:auto;border:8px solid #d16b6b;background:#5a1f1f;animation:lips 2.4s ease-in-out infinite}
+.mouth{display:flex;gap:30px;justify-content:center;align-items:flex-end;margin:12px 0;text-align:center}
+.mouth>div{display:flex;flex-direction:column;align-items:center;gap:6px}
+.lips{width:120px;height:60px;margin:0 auto;border:8px solid #d16b6b;background:#5a1f1f;animation:lips 2.4s ease-in-out infinite}
 .lips.flat{border-radius:50%/50%;height:34px;width:130px}
 .lips.round{border-radius:50%;width:66px;height:66px;animation-delay:1.2s}
 @keyframes lips{50%{transform:scale(.85)}}
