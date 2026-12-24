@@ -136,6 +136,7 @@ $$('.scs').forEach(t=>{
 function summary(){const tb=$('.summ tbody');const rows=TASKS.map(([s,id])=>{const v=score[id];return '<tr><td>Slide '+s+'</td><td>'+(v?v[0]+'/'+v[1]:'—')+'</td></tr>';});
   tb.innerHTML=rows.join('');let g=0,m=0;TASKS.forEach(([s,id])=>{if(score[id]){g+=score[id][0];m+=score[id][1];}});$('.tot').textContent=m?g+'/'+m:'—';}
 const h=parseInt(location.hash.slice(1));show(h>0?h:1);
+window.addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(n>0&&n!==cur)show(n);});
 })();
 </script>
 </body></html>
