@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 Sep - Leçon 07 - Activités quotidiennes · 原课件</title>
+<meta name="description" content="12/18 中文老师 A1 第 7 课日常活动的 H5P 课件原样转成的网页：17 页原图、2 段原声和 3 道原题，不加改编。">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#e9edf2;color:#222;font:15px/1.5 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+header{max-width:1100px;margin:0 auto;padding:14px 14px 6px}
+header h1{font-size:19px;margin:0 0 4px}
+header p{margin:0;color:#555;font-size:13.5px}
+header a{color:#1a5fb4}
+.viewer{max-width:1100px;margin:0 auto;padding:6px 14px 30px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.viewer.zoom .stage{min-width:960px}
+.slide[hidden]{display:none}
+.stage{position:relative;width:100%;aspect-ratio:2/1;container-type:inline-size;background:#fff url("a1-l7-h5p/imageglobalbackground-6a81a81876562.png") center/100% 100% no-repeat;overflow:hidden}
+.stage{font-size:2.5cqw}
+.el{position:absolute}
+.el.img img{display:block;width:100%;height:100%}
+.el.txt p{margin:0}
+.el.txt{font-size:1.8cqw;white-space:nowrap;overflow:visible}
+.el.lnk{font-size:1.6cqw;overflow-wrap:anywhere;padding:.4em}
+.el.lnk a{color:#1a5fb4}
+.el.aud{overflow:visible;display:flex;align-items:center}
+.el.aud audio{width:100%;height:max(32px,100%)}
+.el.audm{display:flex;align-items:center;justify-content:center}
+.ab{width:min(100%,calc(100cqw*0.05));aspect-ratio:1;min-width:26px;border-radius:50%;border:0;background:#1a5fb4;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.35);padding:0;display:flex;align-items:center;justify-content:center;font-size:max(1.6cqw,12px)}
+.ab::before{content:"";display:block;border-style:solid;border-width:.42em 0 .42em .7em;border-color:transparent transparent transparent #fff;margin-left:.15em}
+.ab.on{background:#c01c28}
+.ab.on::before{width:.22em;height:.8em;border:0;border-left:.22em solid #fff;border-right:.22em solid #fff;margin:0}
+.el.ta textarea{width:100%;height:100%;resize:none;font:inherit;font-size:max(1.5cqw,12px);padding:.4em;border:1px solid #bbb;border-radius:3px;background:rgba(255,255,255,.95)}
+.task{overflow:auto;padding:.3em .5em;font-size:max(1.5cqw,11px);line-height:1.5}
+.task p{margin:0 0 .4em}
+.blanks .intro{margin-bottom:.3em}
+.bl{display:inline-flex;align-items:center;gap:.25em;white-space:nowrap}
+.bl input{font:inherit;padding:.05em .3em;border:1px solid #a0a0a0;border-radius:.25em;background:#fff;max-width:100%}
+.bl input.ok{border-color:#1a7f37;background:#e3f5e6}
+.bl input.bad{border-color:#c0392b;background:#fbe4e1}
+.bl input.ok+.sol::before{content:"✓";color:#1a7f37;font-weight:700}
+.bl input.bad+.sol::before{content:"✗";color:#c0392b;font-weight:700}
+.bl .sol b{color:#1a7f37;font-weight:600;border-bottom:1px dashed #1a7f37}
+.bar{display:flex;gap:.4em;flex-wrap:wrap;margin-top:.5em}
+.h5b{font:inherit;font-size:.95em;border:0;border-radius:1.2em;padding:.25em .9em;background:#1a73d9;color:#fff;cursor:pointer}
+.h5b:hover{background:#155fb3}
+.h5b[hidden]{display:none}
+.fb{font-weight:600}
+.fb .sb{display:inline-block;height:.6em;width:8em;background:#ddd;border-radius:.3em;vertical-align:middle;margin-left:.5em;overflow:hidden}
+.fb .sb i{display:block;height:100%;background:#1a7f37}
+.fb .warn{color:#c0392b;font-weight:400}
+.scs{background:rgba(255,255,255,.96);border-radius:.3em}
+.scs .prog{display:flex;gap:.25em;margin-bottom:.4em}
+.scs .prog span{width:.55em;height:.55em;border-radius:50%;background:#ccc}
+.scs .prog span.cur{background:#1a73d9}.scs .prog span.r{background:#1a7f37}.scs .prog span.w{background:#c0392b}
+.scs .q{font-weight:600;margin-bottom:.4em}
+.scs .ans{display:flex;flex-direction:column;gap:.3em}
+.scs .ans button{font:inherit;text-align:left;padding:.3em .6em;border:1px solid #b9c3d3;border-radius:.3em;background:#f4f7fb;cursor:pointer}
+.scs .ans button.ok{background:#d9f2dd;border-color:#1a7f37}
+.scs .ans button.bad{background:#f8dcd8;border-color:#c0392b}
+.scs .ans button[disabled]{cursor:default;color:inherit}
+.scs .msg{margin-top:.3em;font-weight:600}
+.scs .msg.ok{color:#1a7f37}.scs .msg.bad{color:#c0392b}
+.scs ol{margin:.3em 0;padding-left:1.3em}
+.scs ol li{margin-bottom:.25em}
+.scs .ca{color:#1a7f37}
+.summ{position:absolute;inset:8% 15%;background:rgba(255,255,255,.97);border-radius:.4em;padding:.6em 1em;font-size:max(1.7cqw,12px);overflow:auto}
+.summ h2{margin:0 0 .4em;font-size:1.3em}
+.summ table{border-collapse:collapse;width:100%}
+.summ td,.summ th{border-bottom:1px solid #ddd;padding:.25em .4em;text-align:left}
+.summ tfoot td{font-weight:700}
+.sm-note{color:#666;font-size:.8em}
+nav.ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+nav.ctl .nb{font:inherit;padding:6px 14px;border-radius:8px;border:1px solid #1a5fb4;background:#fff;color:#1a5fb4;cursor:pointer;min-height:38px}
+nav.ctl .nb.main{background:#1a5fb4;color:#fff}
+nav.ctl .cnt{min-width:6em;text-align:center;font-weight:600}
+.dots{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.dot{font:inherit;font-size:12px;width:30px;height:28px;border-radius:5px;border:1px solid #c5ccd6;background:#fff;cursor:pointer}
+.dot.cur{background:#1a5fb4;color:#fff;border-color:#1a5fb4}
+.dot.done{border-color:#1a7f37;box-shadow:inset 0 -3px 0 #1a7f37}
+.foot{color:#666;font-size:13px;margin-top:14px}
+.dt{background:rgba(255,255,255,.96);border-radius:.3em}
+.dtb{display:flex;gap:1em;align-items:flex-start}
+.dtl{flex:1;line-height:2.1}
+.bank{width:34%;display:flex;flex-direction:column;gap:.3em}
+.chip{font:inherit;font-size:.95em;text-align:left;padding:.2em .5em;border:1px solid #8aa1c1;border-radius:.3em;background:#eef3fa;cursor:grab}
+.chip.sel,.dq-d.sel{outline:3px solid #1a73d9}
+.chip[hidden]{display:none}
+.dz{display:inline-block;min-width:9em;min-height:1.5em;vertical-align:middle;border-bottom:2px solid #666;background:#f3f3f3;padding:0 .3em;cursor:pointer;line-height:1.5}
+.dz.ok{background:#e3f5e6;border-color:#1a7f37}.dz.bad{background:#fbe4e1;border-color:#c0392b}
+.dz.ok+.sol::before{content:"✓";color:#1a7f37;font-weight:700}
+.dz.bad+.sol::before{content:"✗";color:#c0392b;font-weight:700}
+.dt .sol b{color:#1a7f37;font-weight:600;border-bottom:1px dashed #1a7f37}
+.dq{background:rgba(255,255,255,.96);border-radius:.3em}
+.dq-c{position:relative;width:100%;background:center/100% 100% no-repeat}
+.dq-z{position:absolute;border:2px dashed #1a73d9;background:rgba(255,255,255,.7);border-radius:.2em;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:max(1.6cqw,12px)}
+.dq-z.ok{border:2px solid #1a7f37;background:#d9f2dd}.dq-z.bad{border:2px solid #c0392b;background:#f8dcd8}
+.dq-d{position:absolute;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #333;border-radius:.2em;cursor:grab;font-size:max(1.6cqw,12px);min-width:1.6em;min-height:1.6em}
+.el.vid video{width:100%;height:100%;background:#000}.dq-d p{margin:0}.dq-d,.dq-z{white-space:nowrap}
+.dq-d.placed{visibility:hidden}
+.solb{position:absolute;z-index:5;width:2.4cqw;height:2.4cqw;min-width:26px;min-height:26px;border-radius:50%;border:1px solid #c9a400;background:#fff8d6;cursor:pointer;font-size:max(1.3cqw,13px);padding:0}
+.pop{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:50}
+.pop[hidden]{display:none}
+.pop .box{background:#fff;max-width:min(640px,92vw);max-height:80vh;overflow:auto;border-radius:8px;padding:14px 18px;font-size:15px}
+.pop .box p{margin:.3em 0}
+.pop .x{float:right;font:inherit;border:0;background:none;font-size:20px;cursor:pointer}
+
+</style></head>
+<body>
+<header lang="zh-CN">
+<h1 lang="fr">2026 Sep - Leçon 07 - Activités quotidiennes</h1>
+<p>12/18 A1 第 7 课课件（H5P）原样转换：17 页按原顺序，原图、2 段原声和 3 道原题，没有改写。<a href="index.html">回目录</a> · <a href="dec18-activites-quotidiennes.html">看重做版</a></p>
+</header>
+<main class="viewer">
+<nav class="ctl" lang="zh-CN"><button class="nb prev">‹ 上一页</button><span class="cnt"></span><button class="nb main next">下一页 ›</button><button class="nb zm">放大</button></nav>
+<div class="scroll"><section class="slide" id="s1" data-n="1" hidden><div class="stage"><div class="el img" style="left:0.000%;top:0.000%;width:100.000%;height:99.995%"><img src="a1-l7-h5p/file-69ff81e40db53.png" alt="" loading="lazy" width="1592" height="892"></div><div class="el img" style="left:37.640%;top:4.506%;width:20.532%;height:14.451%"><img src="a1-l7-h5p/file-69ff81cfbaf2e.jpg" alt="" loading="lazy" width="1375" height="490"></div><div class="el txt" style="left:34.247%;top:20.295%;width:52.471%;height:9.013%"><h2><span style="color:rgb(26,37,64);background-color:hsl(0,0%,100%);"><strong>Activités quotidiennes</strong></span></h2></div><div class="el img" style="left:29.658%;top:31.545%;width:41.065%;height:61.360%"><img src="a1-l7-h5p/file-6a061a50272e6.png" alt="" loading="lazy" width="423" height="320"></div><div class="el txt" style="left:93.151%;top:93.129%;width:6.848%;height:6.763%"><p><span style="color:hsl(0,0%,100%);background-color:hsl(210,75%,60%);">07 +P12</span></p></div></div></section><section class="slide" id="s2" data-n="2" hidden><div class="stage"><div class="el img" style="left:0.000%;top:0.000%;width:100.000%;height:99.995%"><img src="a1-l7-h5p/file-6a04d1a5d346f.png" alt="" loading="lazy" width="2102" height="1186"></div><div class="el txt" style="left:18.251%;top:22.532%;width:71.863%;height:77.463%"><h2>Pratique de la Prononciation [R]</h2><ul><li><span style="font-size:1.75em;">regarder &nbsp; rue &nbsp; &nbsp;arriver</span></li><li><span style="font-size:1.75em;">rire &nbsp; &nbsp;lire &nbsp; &nbsp;croire</span></li><li><span style="font-size:1.75em;">frère &nbsp; &nbsp;mère &nbsp; &nbsp;sourire</span></li><li><span style="font-size:1.75em;">trois &nbsp; &nbsp;quatre &nbsp; &nbsp;prendre</span></li></ul></div><div class="el txt" style="left:93.151%;top:93.129%;width:6.848%;height:6.763%"><p><span style="color:hsl(0,0%,100%);background-color:hsl(210,75%,60%);">07 +P12</span></p></div></div></section><section class="slide" id="s3" data-n="3" hidden><div class="stage"><div class="el img" style="left:0.000%;top:0.000%;width:100.000%;height:99.995%"><img src="a1-l7-h5p/file-6a04d1a5d346f.png" alt="" loading="lazy" width="2102" height="1186"></div><div class="el img" style="left:4.563%;top:9.689%;width:86.309%;height:90.405%"><img src="a1-l7-h5p/file-6860541959587.png" alt="" loading="lazy" width="2840" height="1506"></div><div class="el txt" style="left:93.151%;top:93.129%;width:6.848%;height:6.763%"><p><span style="color:hsl(0,0%,100%);background-color:hsl(210,75%,60%);">07 +P12</span></p></div></div></section><section class="slide" id="s4" data-n="4" hidden><div class="stage"><div class="el img" style="left:0.000%;top:0.000%;width:100.000%;height:99.995%"><img src="a1-l7-h5p/file-6a04d1a5d346f.png" alt="" loading="lazy" width="2102" height="1186"></div><div class="el shape" style="left:0.000%;top:0.000%;width:99.999%;height:100.000%;background:#fff;border:0px solid rgb(255, 255, 255)"></div><div class="el img" style="left:2.281%;top:0.000%;width:91.353%;height:96.961%"><img src="a1-l7-h5p/file-6860545860be9.png" alt="" loading="lazy" width="884" height="475"></div><div class="el img" style="left:79.909%;top:76.668%;width:19.226%;height:13.528%"><img src="a1-l7-h5p/file-67d8cb372def2.png" alt="" loading="lazy" width="1375" height="490"></div><div class="el txt" style="left:93.151%;top:93.129%;width:6.848%;height:6.763%"><p><span style="color:hsl(0,0%,100%);background-color:hsl(210,75%,60%);">07 +P12</span></p></div></div></section><section class="slide" id="s5" data-n="5" hidden><div class="stage"><div class="el img" style="left:0.000%;top:0.000%;width:100.000%;height:99.995%"><img src="a1-l7-h5p/file-6a04d1a5d346f.png" alt="" loading="lazy" width="2102" height="1186"></div><div class="el img" style="left:5.701%;top:11.266%;width:88.973%;height:84.664%"><img src="a1-l7-h5p/file-6a26080d95539.png" alt="" loading="lazy" width="1972" height="950"></div><div class="el txt" style="left:93.151%;top:93.129%;width:6.848%;height:6.763%"><p><span style="color:hsl(0,0%,100%);background-color:hsl(210,75%,60%);">07 +P12</span></p></div></div></section><section class="slide" id="s6" data-n="6" hidden><div class="stage"><div class="el txt" style="left:15.967%;top:2.253%;width:40.000%;height:9.013%"><p><span style="font-size:1.375em;">Les verbes du 1er groupe</span></p></div><div class="el img" style="left:3.425%;top:24.804%;width:50.190%;height:52.577%"><img src="a1-l7-h5p/file-68605546ec77f.png" alt="" loading="lazy" width="1252" height="664"></div><div class="el img" style="left:54.750%;top:18.026%;width:41.219%;height:29.292%"><img src="a1-l7-h5p/file-6860555599c09.png" alt="" loading="lazy" width="1084" height="390"></div><div class="el lnk" style="left:55.936%;top:63.139%;width:39.999%;height:30.075%"><a href="https://www.podcastfrancaisfacile.com/conjugaison-des-verbes-de-base-du-francais" target="_blank" rel="noopener">Liste de verbes au présent: https://www.podcastfrancaisfacile.com/conjugaison-des-verbes-de-base-du-francais</a></div><div class="el txt" style="left:93.151%;top:93.129%;width:6.848%;height:6.763%"><p><span style="color:hsl(0,0%,100%);background-color:hsl(210,75%,60%);">07 +P12</span></p></div></div></section><section class="slide" id="s7" data-n="7" hidden><div class="stage"><div class="el task blanks" id="t1" style="left:11.416%;top:15.785%;width:69.635%;height:74.412%"><div class="intro"><h3>Conjugue les verbes au présent:<br>&nbsp;</h3></div><div class="qs"><p><strong>Nous&nbsp;</strong>&nbsp;&nbsp;&nbsp;<span class="bl"><input type="text" size="7" autocomplete="off" autocapitalize="off" spellcheck="false" data-a="[&quot;lavons&quot;]" aria-label="Blank input 1"><span class="sol"></span></span> &nbsp;&nbsp;&nbsp; &nbsp;<span class="bl"><input type="text" size="8" autocomplete="off" autocapitalize="off" spellcheck="false" data-a="[&quot;passons&quot;]" aria-label="Blank input 2"><span class="sol"></span></span> &nbsp;&nbsp;&nbsp; &nbsp;<span class="bl"><input type="text" size="9" autocomplete="off" autocapitalize="off" spellcheck="false" data-a="[&quot;chantons&quot;]" aria-label="Blank input 3"><span class="sol"></span></span> &nbsp;&nbsp;&nbsp; &nbsp;<span class="bl"><input type="text" size="8" autocomplete="off" autocapitalize="off" spellcheck="false" data-a="[&quot;portons&quot;]" aria-label="Blank input 4"><span class="sol"></span></span>&nbsp;<br><strong>Tu</strong>&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; <span class="bl"><input type="text" size="6" autocomplete="off" autocapitalize="off" spellcheck="false" data-a="[&quot;laves&quot;]" aria-label="Blank input 5"><span class="sol"></span></span>&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;<span class="bl"><input type="text" size="7" autocomplete="off" autocapitalize="off" spellcheck="false" data-a="[&quot;passes&quot;]" aria-label="Blank input 6"><span class="sol"></span></span> &nbsp;&nbsp;&nbsp; &nbsp;<span class="bl"><input type="text" size="8" autocomplete="off" autocapitalize="off" spellcheck="false" data-a="[&quot;chantes&quot;]" aria-label="Blank input 7"><span class="sol"></span></span> &nbsp;&nbsp;&nbsp; &nbsp;<span class="bl"><input type="text" size="7" autocomplete="off" autocapitalize="off" spellcheck="false" data-a="[&quot;portes&quot;]" aria-label="Blank input 8"><span class="sol"></span></span><br><strong>Vous</strong>&nbsp;&nbsp;&nbsp;&nbsp;<span class="bl"><input type="text" size="6" autocomplete="off" autocapitalize="off" spellcheck="false" data-a="[&quot;lavez&quot;]" aria-label="Blank input 9"><span class="sol"></span></span> &nbsp;&nbsp;&nbsp; &nbsp;<span class="bl"><input type="text" size="7" autocomplete="off" autocapitalize="off" spellcheck="false" data-a="[&quot;passez&quot;]" aria-label="Blank input 10"><span class="sol"></span></span> &nbsp;&nbsp;&nbsp; &nbsp;<span class="bl"><input type="text" size="8" autocomplete="off" autocapitalize="off" spellcheck="false" data-a="[&quot;chantez&quot;]" aria-label="Blank input 11"><span class="sol"></span></span> &nbsp;&nbsp;&nbsp; &nbsp;<span class="bl"><input type="text" size="7" autocomplete="off" autocapitalize="off" spellcheck="false" data-a="[&quot;portez&quot;]" aria-label="Blank input 12"><span class="sol"></span></span><br><strong>Je&nbsp;</strong>&nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp;<span class="bl"><input type="text" size="5" autocomplete="off" autocapitalize="off" spellcheck="false" data-a="[&quot;lave&quot;]" aria-label="Blank input 13"><span class="sol"></span></span> &nbsp;&nbsp;&nbsp; &nbsp;<span class="bl"><input type="text" size="6" autocomplete="off" autocapitalize="off" spellcheck="false" data-a="[&quot;passe&quot;]" aria-label="Blank input 14"><span class="sol"></span></span> &nbsp;&nbsp;&nbsp; &nbsp;<span class="bl"><input type="text" size="7" autocomplete="off" autocapitalize="off" spellcheck="false" data-a="[&quot;chante&quot;]" aria-label="Blank input 15"><span class="sol"></span></span> &nbsp;&nbsp;&nbsp; &nbsp;<span class="bl"><input type="text" size="6" autocomplete="off" autocapitalize="off" spellcheck="false" data-a="[&quot;porte&quot;]" aria-label="Blank input 16"><span class="sol"></span></span></p></div><div class="fb"></div><div class="bar"><button class="h5b chk">Check</button><button class="h5b shw" hidden>Show solution</button><button class="h5b rty" hidden>Retry</button></div></div><div class="el txt" style="left:18.251%;top:29.290%;width:53.650%;height:5.410%"><p><span style="font-size:1.125em;background-color:hsl(210,75%,60%);">Laver &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Passer &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Chanter &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Porter</span></p></div><div class="el img" style="left:69.635%;top:22.549%;width:22.053%;height:25.015%"><img src="a1-l7-h5p/file-68605940eb236.png" alt="" loading="lazy" width="202" height="116"></div><div class="el img" style="left:68.493%;top:51.864%;width:12.087%;height:40.000%"><img src="a1-l7-h5p/file-6860594d4c256.png" alt="" loading="lazy" width="154" height="258"></div><div class="el txt" style="left:93.151%;top:93.129%;width:6.848%;height:6.763%"><p><span style="color:hsl(0,0%,100%);background-color:hsl(210,75%,60%);">07 +P12</span></p></div></div></section><section class="slide" id="s8" data-n="8" hidden><div class="stage"><div class="el img" style="left:0.000%;top:0.000%;width:100.000%;height:99.995%"><img src="a1-l7-h5p/file-6a04d1a5d346f.png" alt="" loading="lazy" width="2102" height="1186"></div><div class="el img" style="left:4.560%;top:11.266%;width:43.787%;height:78.862%"><img src="a1-l7-h5p/file-68605635a76c2.png" alt="" loading="lazy" width="1088" height="992"></div><div class="el img" style="left:51.331%;top:24.560%;width:44.421%;height:65.343%"><img src="a1-l7-h5p/file-68605644874ca.png" alt="" loading="lazy" width="1128" height="840"></div><div class="el txt" style="left:93.151%;top:93.129%;width:6.848%;height:6.763%"><p><span style="color:hsl(0,0%,100%);background-color:hsl(210,75%,60%);">07 +P12</span></p></div></div></section><section class="slide" id="s9" data-n="9" hidden><div class="stage"><div class="el img" style="left:0.000%;top:0.000%;width:100.000%;height:99.995%"><img src="a1-l7-h5p/file-6a04d1a5d346f.png" alt="" loading="lazy" width="2102" height="1186"></div><div class="el img" style="left:10.266%;top:11.266%;width:34.728%;height:81.115%"><img src="a1-l7-h5p/file-68605fe818f47.PNG" alt="" loading="lazy" width="592" height="700"></div><div class="el img" style="left:49.881%;top:11.273%;width:41.876%;height:81.115%"><img src="a1-l7-h5p/file-6a243b8ec1a51.PNG" alt="" loading="lazy" width="722" height="708"></div><div class="el txt" style="left:93.151%;top:93.129%;width:6.848%;height:6.763%"><p><span style="color:hsl(0,0%,100%);background-color:hsl(210,75%,60%);">07 +P12</span></p></div></div></section><section class="slide" id="s10" data-n="10" hidden><div class="stage"><div class="el img" style="left:0.000%;top:0.000%;width:100.000%;height:99.995%"><img src="a1-l7-h5p/file-6a04d1a5d346f.png" alt="" loading="lazy" width="2102" height="1186"></div><div class="el img" style="left:12.548%;top:11.266%;width:31.939%;height:83.204%"><img src="a1-l7-h5p/file-6a13726c2cd40.png" alt="" loading="lazy" width="414" height="546"></div><div class="el img" style="left:52.471%;top:54.077%;width:19.392%;height:39.617%"><img src="a1-l7-h5p/file-6a137278230df.png" alt="" loading="lazy" width="408" height="422"></div><div class="el img" style="left:47.909%;top:13.519%;width:37.747%;height:41.412%"><img src="a1-l7-h5p/file-6a13728c3c609.png" alt="" loading="lazy" width="884" height="491"></div><div class="el txt" style="left:93.151%;top:93.129%;width:6.848%;height:6.763%"><p><span style="color:hsl(0,0%,100%);background-color:hsl(210,75%,60%);">07 +P12</span></p></div></div></section><section class="slide" id="s11" data-n="11" hidden><div class="stage"><div class="el img" style="left:0.000%;top:0.000%;width:100.000%;height:99.995%"><img src="a1-l7-h5p/file-6a04d1a5d346f.png" alt="" loading="lazy" width="2102" height="1186"></div><div class="el shape" style="left:84.411%;top:1.127%;width:14.090%;height:6.760%;background:#fff;border:0px solid rgb(255, 255, 255)"></div><div class="el img" style="left:3.422%;top:0.000%;width:88.973%;height:99.998%"><img src="a1-l7-h5p/file-6a13740a26b80.png" alt="" loading="lazy" width="1938" height="1116"></div><div class="el txt" style="left:93.151%;top:93.129%;width:6.848%;height:6.763%"><p><span style="color:hsl(0,0%,100%);background-color:hsl(210,75%,60%);">07 +P12</span></p></div></div></section><section class="slide" id="s12" data-n="12" hidden><div class="stage"><div class="el img" style="left:0.000%;top:0.000%;width:100.000%;height:99.995%"><img src="a1-l7-h5p/file-6a04d1a5d346f.png" alt="" loading="lazy" width="2102" height="1186"></div><div class="el img" style="left:4.680%;top:13.530%;width:60.500%;height:79.670%"><img src="a1-l7-h5p/file-694433c2405ca.png" alt="" loading="lazy" width="1248" height="832"></div><div class="el img" style="left:68.493%;top:27.059%;width:26.254%;height:50.564%"><img src="a1-l7-h5p/file-68c458472259a.png" alt="" loading="lazy" width="560" height="546"></div><div class="el txt" style="left:93.151%;top:93.129%;width:6.848%;height:6.763%"><p><span style="color:hsl(0,0%,100%);background-color:hsl(210,75%,60%);">07 +P12</span></p></div></div></section><section class="slide" id="s13" data-n="13" hidden><div class="stage"><div class="el img" style="left:0.000%;top:0.000%;width:100.000%;height:99.995%"><img src="a1-l7-h5p/file-6a04d1a5d346f.png" alt="" loading="lazy" width="2102" height="1186"></div><div class="el task blanks" id="t2" style="left:15.982%;top:13.530%;width:60.502%;height:78.921%"><div class="intro"><p>Conjugue les verbes au présent:</p></div><div class="qs"><p>Je <span class="bl"><input type="text" size="6" autocomplete="off" autocapitalize="off" spellcheck="false" data-a="[&quot;saute&quot;]" aria-label="Blank input 1"><span class="sol"></span></span> très loin. (sauter)<br>Ils <span class="bl"><input type="text" size="7" autocomplete="off" autocapitalize="off" spellcheck="false" data-a="[&quot;lavent&quot;]" aria-label="Blank input 2"><span class="sol"></span></span> la voiture. (laver)<br>Vous <span class="bl"><input type="text" size="8" autocomplete="off" autocapitalize="off" spellcheck="false" data-a="[&quot;avancez&quot;]" aria-label="Blank input 3"><span class="sol"></span></span> très vite. (avancer)<br>Tu <span class="bl"><input type="text" size="7" autocomplete="off" autocapitalize="off" spellcheck="false" data-a="[&quot;manges&quot;]" aria-label="Blank input 4"><span class="sol"></span></span> un bonbon. (manger)<br>Elles <span class="bl"><input type="text" size="9" autocomplete="off" autocapitalize="off" spellcheck="false" data-a="[&quot;achètent&quot;]" aria-label="Blank input 5"><span class="sol"></span></span> un cadeau. (acheter)<br>Elle <span class="bl"><input type="text" size="6" autocomplete="off" autocapitalize="off" spellcheck="false" data-a="[&quot;passe&quot;]" aria-label="Blank input 6"><span class="sol"></span></span> à la télévision. (passer)<br>Nous <span class="bl"><input type="text" size="10" autocomplete="off" autocapitalize="off" spellcheck="false" data-a="[&quot;regardons&quot;]" aria-label="Blank input 7"><span class="sol"></span></span> les poissons. (regarder)<br>Vous <span class="bl"><input type="text" size="6" autocomplete="off" autocapitalize="off" spellcheck="false" data-a="[&quot;tapez&quot;]" aria-label="Blank input 8"><span class="sol"></span></span> vite à l'ordinateur. (taper)</p></div><div class="fb"></div><div class="bar"><button class="h5b chk">Check</button><button class="h5b shw" hidden>Show solution</button><button class="h5b rty" hidden>Retry</button></div></div><div class="el img" style="left:54.795%;top:18.040%;width:27.396%;height:32.203%"><img src="a1-l7-h5p/file-6860570580e1b.png" alt="" loading="lazy" width="326" height="194"></div><div class="el img" style="left:62.785%;top:50.882%;width:27.000%;height:34.212%"><img src="a1-l7-h5p/file-686057141382b.png" alt="" loading="lazy" width="318" height="204"></div><div class="el txt" style="left:93.151%;top:93.129%;width:6.848%;height:6.763%"><p><span style="color:hsl(0,0%,100%);background-color:hsl(210,75%,60%);">07 +P12</span></p></div></div></section><section class="slide" id="s14" data-n="14" hidden><div class="stage"><div class="el img" style="left:10.266%;top:11.266%;width:84.218%;height:84.217%"><img src="a1-l7-h5p/file-68605e3d8dc5f.png" alt="" loading="lazy" width="2718" height="1376"></div><div class="el txt" style="left:14.829%;top:1.803%;width:40.000%;height:6.760%"><p><span style="font-size:1.375em;">Dialogue au présent</span></p></div><div class="el aud" style="left:4.565%;top:85.683%;width:60.502%;height:6.763%"><audio controls preload="none" src="audio/a1-l7-h5p/files-685c49af4a041.mp3"></audio></div><div class="el txt" style="left:93.151%;top:93.129%;width:6.848%;height:6.763%"><p><span style="color:hsl(0,0%,100%);background-color:hsl(210,75%,60%);">07 +P12</span></p></div></div></section><section class="slide" id="s15" data-n="15" hidden><div class="stage"><div class="el img" style="left:9.130%;top:11.273%;width:62.812%;height:83.369%"><img src="a1-l7-h5p/file-686042807f01b.png" alt="" loading="lazy" width="884" height="594"></div><div class="el aud" style="left:51.370%;top:13.530%;width:44.518%;height:7.662%"><audio controls preload="none" src="audio/a1-l7-h5p/files-6859a48de46ac.mp3"></audio></div><div class="el txt" style="left:14.840%;top:2.255%;width:40.000%;height:6.760%"><p><span style="font-size:1.375em;">L’horaire de Pauline</span></p></div><div class="el txt" style="left:93.151%;top:93.129%;width:6.848%;height:6.763%"><p><span style="color:hsl(0,0%,100%);background-color:hsl(210,75%,60%);">07 +P12</span></p></div></div></section><section class="slide" id="s16" data-n="16" hidden><div class="stage"><div class="el img" style="left:7.985%;top:12.618%;width:50.227%;height:87.466%"><img src="a1-l7-h5p/file-686043161f266.png" alt="" loading="lazy" width="878" height="774"></div><div class="el txt" style="left:54.795%;top:45.099%;width:40.000%;height:40.000%"><p><span style="font-size:1.125em;color:hsl(0, 0%, 100%);background-color:hsl(30, 75%, 60%);">VRAI ou FAUX : &nbsp;</span><br><span style="font-size:1.125em;color:hsl(0, 0%, 100%);background-color:hsl(30, 75%, 60%);">C’est vrai ou C’est faux.</span></p></div><div class="el task scs" id="t3" style="left:54.793%;top:56.373%;width:38.783%;height:36.051%" data-c="[{&quot;q&quot;: &quot;&lt;p&gt;1.Pauline n’a pas cours le samedi.&lt;/p&gt;&quot;, &quot;a&quot;: [&quot;Vrai&quot;, &quot;Faux&quot;]}, {&quot;q&quot;: &quot;&lt;p&gt;2. Pauline a cours de maths trois fois par semaine.&lt;/p&gt;&quot;, &quot;a&quot;: [&quot;Vrai&quot;, &quot;Faux&quot;]}, {&quot;q&quot;: &quot;&lt;p&gt;3. Le cours de maths de Pauline dure deux heures.&lt;/p&gt;&quot;, &quot;a&quot;: [&quot;Vrai&quot;, &quot;Faux&quot;]}, {&quot;q&quot;: &quot;&lt;p&gt;4. Pauline a cours le dimanche.&lt;/p&gt;&quot;, &quot;a&quot;: [&quot;Faux&quot;, &quot;Vrai&quot;]}]"></div><button class="solb" style="left:calc(93.576% - 2.6cqw);top:56.373%" data-sol="&lt;p&gt;1.Pauline n’a pas cours le samedi.&lt;br&gt;2. Pauline a cours de maths trois fois par semaine.&lt;br&gt;3. Le cours de maths de Pauline dure deux heures.&lt;br&gt;4. Pauline a cours le dimanche.&lt;/p&gt;" aria-label="Show solution" title="Show solution">💡</button><div class="el txt" style="left:9.125%;top:74.356%;width:39.999%;height:25.565%"><p><span style="font-size:1.125em;color:hsl(0,0%,100%);background-color:hsl(30,75%,60%);">Questions : &nbsp;</span></p></div><div class="el img" style="left:62.738%;top:13.519%;width:28.538%;height:27.799%"><img src="a1-l7-h5p/file-68604337bc9bc.png" alt="" loading="lazy" width="438" height="216"></div><div class="el txt" style="left:14.826%;top:2.253%;width:40.000%;height:6.760%"><p><span style="font-size:1.375em;">L’horaire de Pauline</span></p></div><div class="el txt" style="left:93.151%;top:93.129%;width:6.848%;height:6.763%"><p><span style="color:hsl(0,0%,100%);background-color:hsl(210,75%,60%);">07 +P12</span></p></div></div></section><section class="slide" id="s17" data-n="17" hidden><div class="stage"><div class="el img" style="left:0.000%;top:0.000%;width:100.000%;height:99.995%"><img src="a1-l7-h5p/file-6a04d1a5d346f.png" alt="" loading="lazy" width="2102" height="1186"></div><div class="el img" style="left:26.236%;top:27.038%;width:51.369%;height:26.235%"><img src="a1-l7-h5p/file-68605db52494e.png" alt="" loading="lazy" width="1168" height="302"></div><div class="el txt" style="left:33.080%;top:65.343%;width:50.226%;height:27.820%"><p><span style="font-size:1.75em;color:hsl(0,0%,100%);background-color:hsl(210, 75%, 60%);">Et toi, qu’est-ce que tu fais?</span></p></div><div class="el txt" style="left:93.151%;top:93.129%;width:6.848%;height:6.763%"><p><span style="color:hsl(0,0%,100%);background-color:hsl(210,75%,60%);">07 +P12</span></p></div></div></section><section class="slide" id="s18" data-n="18" hidden><div class="stage"><div class="summ"><h2>Summary</h2><table><thead><tr><th>Slide</th><th>Score</th></tr></thead><tbody></tbody><tfoot><tr><td>Total Score</td><td class="tot"></td></tr></tfoot></table><p class="sm-note">做完前面的题再看这里。上面的分数只存在这台设备的这次打开里。</p></div></div></section></div>
+<div class="dots"><button class="dot" data-go="1" aria-label="Slide 1">1</button><button class="dot" data-go="2" aria-label="Slide 2">2</button><button class="dot" data-go="3" aria-label="Slide 3">3</button><button class="dot" data-go="4" aria-label="Slide 4">4</button><button class="dot" data-go="5" aria-label="Slide 5">5</button><button class="dot" data-go="6" aria-label="Slide 6">6</button><button class="dot" data-go="7" aria-label="Slide 7">7</button><button class="dot" data-go="8" aria-label="Slide 8">8</button><button class="dot" data-go="9" aria-label="Slide 9">9</button><button class="dot" data-go="10" aria-label="Slide 10">10</button><button class="dot" data-go="11" aria-label="Slide 11">11</button><button class="dot" data-go="12" aria-label="Slide 12">12</button><button class="dot" data-go="13" aria-label="Slide 13">13</button><button class="dot" data-go="14" aria-label="Slide 14">14</button><button class="dot" data-go="15" aria-label="Slide 15">15</button><button class="dot" data-go="16" aria-label="Slide 16">16</button><button class="dot" data-go="17" aria-label="Slide 17">17</button><button class="dot" data-go="18" aria-label="Slide 18">18</button></div>
+<p class="foot" lang="zh-CN">用法：左右方向键翻页。播放条放老师的录音。第 6 页的链接是老师给的动词变位表，会在新窗口打开。第 7、13 页是填空题；第 16 页是选择题，答完自动跳下一题。点 Check 看对错，最后一页是总分。手机上看不清可以点「放大」，再左右滑动。</p>
+</main>
+<script>const TASKS=[[7, "t1"], [13, "t2"], [16, "t3"]];
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const slides=$$('.slide'),N=slides.length;let cur=1;
+const score={};
+function show(n){n=Math.max(1,Math.min(N,n));cur=n;
+  slides.forEach(s=>s.hidden=+s.dataset.n!==n);
+  $$('.dot').forEach(b=>b.classList.toggle('cur',+b.dataset.go===n));
+  $('.cnt').textContent=(TASKS.length&&n===N?'Summary':n+' / '+(TASKS.length?N-1:N));
+  $$('audio,video').forEach(a=>{if(!a.closest('.slide').contains(a)||a.closest('.slide').hidden)a.pause()});
+  if(typeof curA!=='undefined'&&curA){curA.pause();if(curB)curB.classList.remove('on');}
+  if(n===N&&TASKS.length)summary();
+  history.replaceState(null,'','#'+n);}
+$$('[data-go]').forEach(b=>b.onclick=()=>show(+b.dataset.go));
+$('.prev').onclick=()=>show(cur-1);$('.next').onclick=()=>show(cur+1);
+$('.zm').onclick=()=>{const v=$('.viewer');v.classList.toggle('zoom');$('.zm').textContent=v.classList.contains('zoom')?'缩小':'放大';};
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);});
+function mark(id,got,max){score[id]=[got,max];const sl=document.getElementById(id).closest('.slide').dataset.n;$('.dot[data-go="'+sl+'"]').classList.add('done');}
+function bar(got,max){return 'You got '+got+' out of '+max+' points<span class="sb"><i style="width:'+(100*got/max)+'%"></i></span>';}
+// textareas
+$$('textarea[data-key]').forEach(t=>{try{t.value=localStorage.getItem(t.dataset.key)||''}catch(e){};t.oninput=()=>{try{localStorage.setItem(t.dataset.key,t.value)}catch(e){}}});
+// Fill in the blanks
+const norm=s=>s.replace(/\s+/g,' ').trim();
+$$('.blanks').forEach(t=>{
+  const ins=$$('input',t),fb=$('.fb',t),chk=$('.chk',t),shw=$('.shw',t),rty=$('.rty',t);
+  chk.onclick=()=>{let got=0;ins.forEach(i=>{const a=JSON.parse(i.dataset.a);const ok=a.some(x=>norm(x)===norm(i.value));i.classList.toggle('ok',ok);i.classList.toggle('bad',!ok);i.readOnly=true;if(ok)got++;});
+    fb.innerHTML=bar(got,ins.length);chk.hidden=true;shw.hidden=got===ins.length;rty.hidden=got===ins.length;mark(t.id,got,ins.length);};
+  shw.onclick=()=>{if(ins.some(i=>!i.value.trim())){fb.innerHTML+='<div class="warn">Please fill in all blanks to view solution</div>';return;}
+    ins.forEach(i=>{if(i.classList.contains('bad'))i.nextElementSibling.innerHTML=' <b>'+JSON.parse(i.dataset.a).map(x=>x.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))).join(' / ')+'</b>';});shw.hidden=true;};
+  rty.onclick=()=>{ins.forEach(i=>{i.value='';i.readOnly=false;i.classList.remove('ok','bad');i.nextElementSibling.innerHTML='';});fb.innerHTML='';chk.hidden=false;shw.hidden=true;rty.hidden=true;};
+});
+// Single choice set (first answer in the source is the correct one; answers shuffled as H5P does)
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+$$('.scs').forEach(t=>{
+  const C=JSON.parse(t.dataset.c);let k=0,res=[],timer=null;
+  function q(){clearTimeout(timer);
+    if(k>=C.length)return end();
+    const c=C[k];
+    t.innerHTML='<div class="prog">'+C.map((_,i)=>'<span class="'+(i<k?(res[i]?'r':'w'):i===k?'cur':'')+'"></span>').join('')+'</div><div class="q">'+c.q+'</div><div class="ans"></div><div class="msg"></div>';
+    const box=$('.ans',t);
+    shuf(c.a).forEach(a=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>{
+      const ok=a===c.a[0];res[k]=ok;$$('button',box).forEach(x=>{x.disabled=true;if(x.textContent===c.a[0])x.classList.add('ok');});
+      if(!ok)b.classList.add('bad');const m=$('.msg',t);m.textContent=ok?'Correct!':'Incorrect!';m.className='msg '+(ok?'ok':'bad');
+      k++;timer=setTimeout(q,ok?2000:3000);};box.appendChild(b);});}
+  function end(){const got=res.filter(Boolean).length;mark(t.id,got,C.length);
+    t.innerHTML='<div class="q">Your result:</div><div class="fb">'+got+' of '+C.length+' correct<br>'+bar(got,C.length)+'</div><div class="bar"><button class="h5b s">Show solution</button><button class="h5b r">Retry</button></div><div class="list"></div>';
+    $('.s',t).onclick=()=>{$('.list',t).innerHTML='<div class="q">Solution list</div><ol>'+C.map((c,i)=>'<li>'+c.q+'<span class="ca">Correct answer: '+c.a[0].replace(/[&<>]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[x]))+'</span> '+(res[i]?'✓':'✗')+'</li>').join('')+'</ol>';};
+    $('.r',t).onclick=()=>{k=0;res=[];q();};}
+  q();
+});
+// popups for element solutions
+const pop=document.createElement('div');pop.className='pop';pop.hidden=true;pop.innerHTML='<div class="box" lang="fr"><button class="x" aria-label="Close">×</button><div class="ct"></div></div>';document.body.appendChild(pop);
+pop.onclick=e=>{if(e.target===pop||e.target.classList.contains('x'))pop.hidden=true;};
+$$('.solb').forEach(b=>b.onclick=()=>{$('.ct',pop).innerHTML=b.dataset.sol;pop.hidden=false;});
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+// Drag the words (tap a word, then tap a gap; drag also works)
+$$('.dt').forEach(t=>{
+  const W=JSON.parse(t.dataset.w),bank=$('.bank',t),zs=$$('.dz',t),fb=$('.fb',t),chk=$('.chk',t),shw=$('.shw',t),rty=$('.rty',t);let sel=null,done=false;
+  function build(){bank.innerHTML='';shuf(W.map((w,i)=>[w,i])).forEach(([w,i])=>{const c=document.createElement('button');c.className='chip';c.textContent=w;c.dataset.i=i;c.draggable=true;
+    c.onclick=()=>{if(done)return;if(sel)sel.classList.remove('sel');sel=(sel===c?null:c);if(sel)c.classList.add('sel');};
+    c.ondragstart=e=>{e.dataTransfer.setData('text/plain',i);};bank.appendChild(c);});}
+  function put(z,c){if(z.dataset.i!==undefined){const old=$('.chip[data-i="'+z.dataset.i+'"]',t);if(old)old.hidden=false;}
+    z.textContent=c.textContent;z.dataset.i=c.dataset.i;c.hidden=true;c.classList.remove('sel');sel=null;}
+  zs.forEach(z=>{z.onclick=()=>{if(done)return;if(sel)put(z,sel);else if(z.dataset.i!==undefined){$('.chip[data-i="'+z.dataset.i+'"]',t).hidden=false;delete z.dataset.i;z.textContent='';}};
+    z.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();z.click();}};
+    z.ondragover=e=>e.preventDefault();z.ondrop=e=>{e.preventDefault();if(done)return;const c=$('.chip[data-i="'+e.dataTransfer.getData('text/plain')+'"]',t);if(c){if(!c.hidden)put(z,c);}};});
+  chk.onclick=()=>{let got=0;done=true;zs.forEach(z=>{const ok=z.textContent===z.dataset.a;z.classList.toggle('ok',ok);z.classList.toggle('bad',!ok);if(ok)got++;});
+    fb.innerHTML=bar(got,zs.length);chk.hidden=true;shw.hidden=got===zs.length;rty.hidden=got===zs.length;mark(t.id,got,zs.length);};
+  shw.onclick=()=>{zs.forEach(z=>{if(z.classList.contains('bad'))z.nextElementSibling.innerHTML=' <b>'+esc(z.dataset.a)+'</b>';});shw.hidden=true;};
+  rty.onclick=()=>{done=false;zs.forEach(z=>{z.textContent='';delete z.dataset.i;z.classList.remove('ok','bad');z.nextElementSibling.innerHTML='';});fb.innerHTML='';chk.hidden=false;shw.hidden=true;rty.hidden=true;build();};
+  build();
+});
+// Drag and drop on a picture (tap a number, then tap a box; drag also works). +1 right, -1 wrong, lowest 0, as in the original.
+$$('.dq').forEach(t=>{
+  const ds=$$('.dq-d',t),zs=$$('.dq-z',t),fb=$('.fb',t),chk=$('.chk',t),rty=$('.rty',t);let sel=null,done=false;
+  function put(z,d){if(z.dataset.i!==undefined){$('.dq-d[data-i="'+z.dataset.i+'"]',t).classList.remove('placed');}
+    const prev=zs.find(x=>x.dataset.i===d.dataset.i);if(prev){delete prev.dataset.i;prev.innerHTML='';}
+    z.dataset.i=d.dataset.i;z.innerHTML=d.innerHTML;d.classList.add('placed');d.classList.remove('sel');sel=null;}
+  ds.forEach(d=>{d.draggable=true;d.onclick=()=>{if(done)return;if(sel)sel.classList.remove('sel');sel=(sel===d?null:d);if(sel)d.classList.add('sel');};
+    d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();d.click();}};d.ondragstart=e=>e.dataTransfer.setData('text/plain',d.dataset.i);});
+  zs.forEach(z=>{z.onclick=()=>{if(done)return;if(sel)put(z,sel);else if(z.dataset.i!==undefined){$('.dq-d[data-i="'+z.dataset.i+'"]',t).classList.remove('placed');delete z.dataset.i;z.innerHTML='';}};
+    z.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();z.click();}};
+    z.ondragover=e=>e.preventDefault();z.ondrop=e=>{e.preventDefault();if(done)return;const d=$('.dq-d[data-i="'+e.dataTransfer.getData('text/plain')+'"]',t);if(d)put(z,d);};});
+  chk.onclick=()=>{let got=0;done=true;zs.forEach(z=>{if(z.dataset.i===undefined)return;const ok=JSON.parse(z.dataset.c).includes(z.dataset.i);z.classList.toggle('ok',ok);z.classList.toggle('bad',!ok);got+=ok?1:-1;});
+    got=Math.max(0,got);fb.innerHTML=bar(got,ds.length);chk.hidden=true;rty.hidden=got===ds.length;mark(t.id,got,ds.length);};
+  rty.onclick=()=>{done=false;zs.forEach(z=>{delete z.dataset.i;z.innerHTML='';z.classList.remove('ok','bad');});ds.forEach(d=>d.classList.remove('placed','sel'));fb.innerHTML='';chk.hidden=false;rty.hidden=true;};
+});
+function summary(){const tb=$('.summ tbody');const rows=TASKS.map(([s,id])=>{const v=score[id];return '<tr><td>Slide '+s+'</td><td>'+(v?v[0]+'/'+v[1]:'—')+'</td></tr>';});
+  tb.innerHTML=rows.join('');let g=0,m=0;TASKS.forEach(([s,id])=>{if(score[id]){g+=score[id][0];m+=score[id][1];}});$('.tot').textContent=m?g+'/'+m:'—';}
+let curA=null,curB=null;
+$$('.ab').forEach(b=>b.onclick=()=>{if(curB===b&&curA&&!curA.paused){curA.pause();b.classList.remove('on');return;}
+  if(curA){curA.pause();if(curB)curB.classList.remove('on');}
+  curA=new Audio(b.dataset.src);curB=b;b.classList.add('on');curA.onended=()=>b.classList.remove('on');curA.play().catch(()=>b.classList.remove('on'));});
+const h=parseInt(location.hash.slice(1));show(h>0?h:1);
+window.addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(n>0&&n!==cur)show(n);});
+})();
+</script>
+</body></html>
