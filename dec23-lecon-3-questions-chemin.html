@@ -6,8 +6,8 @@
 body{margin:0;font:17px/1.65 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
 header.top{position:sticky;top:0;z-index:20;background:rgba(247,245,238,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .bar{max-width:1000px;margin:auto;padding:8px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.bar b{color:var(--accent);white-space:nowrap}.bar .home{font-size:14px;text-decoration:none;color:var(--accent)}
-.bar nav{display:flex;gap:5px;flex-wrap:wrap;flex:1}
+.bar b{color:var(--accent);white-space:nowrap}@media(max-width:420px){.bar b{white-space:normal}}.bar .home{font-size:14px;text-decoration:none;color:var(--accent)}
+.bar nav{display:flex;gap:5px;flex-wrap:wrap;flex: 1 300px}
 .bar nav a{font-size:13px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--ink);text-decoration:none;background:#fff}
 .bar select{font:inherit;font-size:13px;padding:2px 6px;border-radius:8px;border:1px solid var(--line);max-width:200px}
 #novoice{background:#fde2e2;padding:6px 16px;font-size:14px;text-align:center}
