@@ -128,7 +128,7 @@ const D=JSON.parse($('#tcfdata').textContent);
 const AB='ABCD';
 const tagHtml=t=>t.map(i=>`<a class="lt" href="lecons-noyau.html#${i}" title="${esc(D.L[i][1])}">${esc(D.L[i][0])}</a>`).join(' ');
 const st={co:{ok:0,n:0},ce:{ok:0,n:0}};
-function sc(){$('#score').innerHTML=`听力 <b>${st.co.ok} / ${st.co.n}</b> 已答 · 阅读 <b>${st.ce.ok} / ${st.ce.n}</b> 已答 <button class="btn" id="rstall">全部重做</button> <button class="btn" id="showall">直接看全部答案</button>`}
+function sc(){$('#score').innerHTML=`听力 已答 ${st.co.n} 题，答对 <b>${st.co.ok}</b> · 阅读 已答 ${st.ce.n} 题，答对 <b>${st.ce.ok}</b> <button class="btn" id="rstall">全部重做</button> <button class="btn" id="showall">直接看全部答案</button>`}
 function mcq(q,sec,id){return `<div class="q" data-a="${q.a}" data-sec="${sec}" data-id="${id}"><div class="qf" lang="fr">${esc(q.q)}</div><div class="qz">${esc(q.zh||'')}</div><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}"><b>${AB[j]}</b>${esc(o)}</button>`).join('')}</div><div class="x">✔ 答案 ${AB[q.a]}：${esc(q.x)}</div></div>`}
 // 听力
 let n=0;$('#cobox').innerHTML=D.CO.map((it,i)=>{n++;const s=it.lines.map(esc).join('<br>');return `<div class="it" data-tags="${it.tags.join(' ')}" id="co${i+1}"><div class="hd"><span class="num">${i+1}</span>${tagHtml(it.tags)}</div>
