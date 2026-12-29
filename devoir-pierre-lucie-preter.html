@@ -324,7 +324,7 @@ function lsGet(k,d){try{var v=localStorage.getItem(KEY+k);return v===null?d:JSON
 function lsSet(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
-function audioSrc(i){return 'audio/devoir-pierre-lucie/l'+(i<9?'0':'')+(i+1)+'.mp3'}
+function audioSrc(i){return 'audio/devoir-pierre-lucie/l'+(i<9?'0':'')+(i+1)+'.mp3?v=2'}
 
 /* ---------- AI voices ---------- */
 var synth=window.speechSynthesis, voices=[], vMain=null, vAlt=null;
