@@ -41,7 +41,7 @@ button{font:inherit}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes pop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
 .bob{animation:bob 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.popin{animation:pop .5s ease-out both}
+.popin{animation:pop .5s ease-out both;transform-box:fill-box;transform-origin:center}
 /* pron */
 .rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
 .rule{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fcfcff}
